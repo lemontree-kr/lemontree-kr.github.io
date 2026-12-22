@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Lemon Tree (레몬트리) 정책 페이지 — 개인정보처리방침 (Late-Night Café LP Editorial)
+   assets/lemontree.css 의 색·타이포 변수를 그대로 이어받습니다.
+   ========================================================================== */
+
+.legal-hero { padding: 50px 0 30px; border-bottom: 1px solid var(--line); }
+.legal-hero .kicker { margin-bottom: 14px; }
+.legal-hero h1 { margin-top: 0; font-family: var(--sans); font-size: clamp(34px, 4.2vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.24; color: var(--cream); word-break: keep-all; }
+.legal-hero h1 span { display: inline-block; margin-left: 12px; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--lemon); }
+.legal-hero p { margin-top: 14px; max-width: 660px; font-size: 14.5px; line-height: 1.82; color: var(--muted); word-break: keep-all; }
+
+.legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.legal-tabs a { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--cream-2); background: rgba(15, 11, 8, .45); transition: border-color .2s ease, color .2s ease; }
+.legal-tabs a:hover { border-color: var(--lemon); color: var(--lemon); }
+
+.legal-main { padding: 46px 0 86px; }
+.legal-layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 56px; align-items: start; }
+
+.legal-side { position: sticky; top: 108px; display: grid; gap: 2px; padding: 16px 14px; border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(180deg, rgba(42, 31, 23, .86), rgba(26, 20, 14, .86)); }
+.legal-side .side-title { padding: 4px 10px 8px; font-size: 10px; font-weight: 700; letter-spacing: .16em; color: var(--lemon); }
+.legal-side a { padding: 7px 10px; border-radius: 3px; font-size: 13px; color: var(--muted); transition: background .2s ease, color .2s ease; }
+.legal-side a:hover { background: rgba(244, 188, 83, .10); color: var(--cream); }
+
+.legal-article { max-width: 800px; }
+.legal-article h2 { font-family: var(--sans); font-size: 28px; font-weight: 800; letter-spacing: -.025em; color: var(--cream); }
+.legal-article h2 small { display: block; margin-top: 8px; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; color: var(--orange); }
+.legal-meta { margin-top: 12px; font-size: 13px; color: var(--faint); }
+.legal-meta a { color: var(--cream-2); border-bottom: 1px solid rgba(246, 236, 217, .35); }
+.legal-meta a:hover { color: var(--lemon); border-color: var(--lemon); }
+.legal-article h3 { margin-top: 30px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; color: var(--cream-2); }
+.legal-article p { margin-top: 10px; font-size: 14.5px; line-height: 1.88; color: var(--body); word-break: keep-all; }
+.legal-article ul { margin: 10px 0 0; padding-left: 18px; list-style: disc; display: grid; gap: 6px; }
+.legal-article li { font-size: 14.5px; line-height: 1.8; color: var(--body); word-break: keep-all; }
+.legal-article a { color: var(--cream); border-bottom: 1px solid rgba(246, 236, 217, .35); transition: color .2s ease, border-color .2s ease; }
+.legal-article a:hover { color: var(--lemon); border-color: var(--lemon); }
+
+.legal-callout { margin-top: 18px; padding: 18px 20px; border-left: 3px solid var(--lemon); border-radius: 0 4px 4px 0; background: rgba(244, 188, 83, .08); }
+.legal-callout p { margin-top: 0; }
+.legal-callout p + p { margin-top: 8px; }
+.legal-callout strong { color: var(--cream); }
+
+@media (max-width: 960px) {
+  .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .legal-side { position: static; display: flex; flex-wrap: wrap; }
+  .legal-side .side-title { width: 100%; }
+}
+@media (max-width: 640px) {
+  .legal-hero { padding: 34px 0 24px; }
+  .legal-hero h1 span { display: block; margin: 8px 0 0; }
+  .legal-main { padding: 34px 0 62px; }
+  .legal-article h2 { font-size: 24px; }
+  .legal-article p, .legal-article li { font-size: 14px; }
+}
