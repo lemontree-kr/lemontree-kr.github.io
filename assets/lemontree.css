@@ -320,29 +320,33 @@ section[id] { scroll-margin-top: 96px; }
 .sn-link { color: var(--cream); font-weight: 600; white-space: nowrap; padding-bottom: 2px; border-bottom: 1px solid rgba(246, 236, 217, .35); }
 .sn-link:hover { color: var(--lemon); border-color: var(--lemon); }
 
-/* ---------- Sister channel ---------- */
-.sister-section { padding-top: 54px; }
-.sister-band { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 30px; align-items: center; padding: 32px 36px; border-radius: 4px;
-  border: 1px solid rgba(224, 72, 60, .32);
-  background: linear-gradient(118deg, rgba(204, 40, 28, .20) 0%, rgba(42, 30, 23, .92) 44%, rgba(24, 18, 13, .94) 100%); }
-.sister-band::after { content: ""; position: absolute; right: -70px; top: -96px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(224, 72, 60, .28); box-shadow: 0 0 0 34px rgba(224, 72, 60, .06); pointer-events: none; }
-.sister-copy { position: relative; z-index: 1; }
-.sister-copy .section-eyebrow { color: var(--howtv); }
-.sister-copy .section-eyebrow::before { background: #E0483C; }
-.sister-copy h2 { margin-top: 10px; font-size: 31px; font-weight: 800; letter-spacing: -.025em; color: var(--cream); }
-.sister-copy h2 .em { color: var(--howtv); }
-.sister-copy p { margin-top: 12px; max-width: 520px; font-size: 14.2px; line-height: 1.78; color: var(--body); word-break: keep-all; }
-.sister-copy p strong { color: var(--cream-2); font-weight: 600; }
-.sister-links { position: relative; z-index: 1; display: grid; gap: 10px; }
-.sister-link { display: flex; align-items: center; gap: 13px; padding: 11px 16px; border-radius: 4px; background: rgba(15, 11, 8, .55); border: 1px solid var(--line); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
-.sister-link:hover { border-color: rgba(255, 154, 142, .5); background: rgba(20, 14, 10, .8); transform: translateY(-1px); }
-.sister-mark { width: 42px; height: 42px; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, .08); }
-.sl-play { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #E0483C; }
-.sl-play .ico-play { width: 10px; height: 12px; fill: #fff; margin-left: 2px; }
-.sl-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sl-text strong { font-size: 14px; font-weight: 700; color: var(--cream); letter-spacing: -.01em; }
-.sl-text small { font-size: 11.5px; color: var(--muted); }
-.sl-arrow { margin-left: auto; color: var(--howtv); font-size: 15px; flex-shrink: 0; }
+/* ---------- Sister channel banner ---------- */
+.sister-strip { padding: 34px 0 40px; }
+.sister-banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 24px;
+  padding: 15px 20px 15px 24px;
+  background: linear-gradient(118deg, rgba(204, 40, 28, .16) 0%, rgba(42, 30, 23, .92) 44%, rgba(24, 18, 13, .94) 100%);
+  border: 1px solid rgba(224, 72, 60, .30); border-radius: 4px;
+  box-shadow: 0 14px 30px -24px rgba(0, 0, 0, .85);
+}
+.sister-banner::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #F4BC53, #FF8336); }
+.sister-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.sister-logo { width: 46px; height: 46px; flex-shrink: 0; box-shadow: 0 0 0 1px var(--line), 0 0 0 4px rgba(255, 154, 142, .20); }
+.sister-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sister-eyebrow { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--howtv); line-height: 1.2; }
+.sister-eyebrow::before { content: ""; width: 6px; height: 6px; background: #E0483C; }
+.sister-line { font-size: 13.5px; font-weight: 500; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+.sister-line strong { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--cream); margin-right: 1px; transition: color .2s ease; }
+.sister-line .sep { color: var(--faint); margin: 0 5px; font-weight: 700; }
+.sister-brand:hover .sister-line strong { color: var(--howtv); }
+.sister-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sister-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.sister-btn.primary { background: var(--lemon); color: #1B120B; box-shadow: 0 10px 20px -14px rgba(244, 188, 83, .55); }
+.sister-btn.primary:hover { background: var(--lemon-2); transform: translateY(-1px); }
+.sister-btn.ghost { background: rgba(15, 11, 8, .45); border: 1px solid var(--line-2); color: var(--cream-2); }
+.sister-btn.ghost:hover { border-color: var(--lemon); color: var(--lemon); }
+.sister-btn span { line-height: 1; }
 
 /* ---------- CTA band ---------- */
 .cta-band { position: relative; overflow: hidden; padding: 54px 0; color: var(--ink);
@@ -392,7 +396,11 @@ section[id] { scroll-margin-top: 96px; }
   .series-grid { grid-template-columns: minmax(0, 1fr); }
   .sf-disc { top: 34px; width: 200px; height: 200px; }
   .sf-title, .sf-desc { max-width: calc(100% - 140px); }
-  .sister-band { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px; }
+  .sister-banner { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 16px 16px 20px; }
+  .sister-actions { width: 100%; }
+  .sister-btn { flex: 1; }
+  .sister-line { font-size: 13px; }
+  .sister-line strong { font-size: 15px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
@@ -434,9 +442,6 @@ section[id] { scroll-margin-top: 96px; }
   .series-item h3 { font-size: 17.5px; }
   .series-item p { font-size: 13px; }
   .si-arrow { width: 30px; height: 30px; font-size: 13px; }
-  .sister-section { padding-top: 42px; }
-  .sister-band { padding: 24px 20px; }
-  .sister-copy h2 { font-size: 25px; }
   .cta-band { padding: 44px 0; }
   .cta-inner { flex-direction: column; align-items: flex-start; gap: 22px; }
   .cta-band h2 { font-size: 25px; }
