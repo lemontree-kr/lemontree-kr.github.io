@@ -194,17 +194,17 @@
         </div>
 
         <div class="series-grid">
-          <article class="series-feature">
+          <a class="series-feature" href="https://www.youtube.com/watch?v=JmnYwZlqQGM" target="_blank" rel="noopener" aria-label="Late Nights, Soft Truths — 유튜브에서 듣기">
             <div class="sf-top"><span>FEATURED SERIES</span><span>ACOUSTIC POP</span></div>
             <h3 class="sf-title">Late Nights,<br>Soft Truths</h3>
             <p class="sf-desc">기타 한 대와 목소리로 좀 더 솔직해지는 시간. 늦은 밤의 마음을 담은 레몬트리의 어쿠스틱 팝 시리즈입니다.</p>
             <ul class="sf-tags"><li>Acoustic Pop</li><li>감성 보컬</li><li>Relax &amp; Chill</li></ul>
             <div class="sf-foot">
               <small>LEMON TREE ORIGINAL SERIES</small>
-              <a class="sf-more" href="https://www.youtube.com/watch?v=JmnYwZlqQGM" target="_blank" rel="noopener">유튜브에서 듣기 <span>→</span></a>
+              <span class="sf-more">유튜브에서 듣기 <span>→</span></span>
             </div>
             <span class="sf-disc" aria-hidden="true"><span class="sf-label"><img src="lemontree-logo.jpg" alt=""></span></span>
-          </article>
+          </a>
 
           <div class="series-list">
             <div class="series-reco" id="reco-slot">
@@ -894,5 +894,92 @@
     if (viewSwitchTop) viewSwitchTop.addEventListener('click', toggleViewMode);
   })();
   </script>
+  <script>
+  /* 시리즈 2·3번 칸 새로고침 랜덤 교체 — 43개 공개 컴필레이션 풀에서 직전 쌍(sessionStorage)을 빼고
+     서로 다른 두 곡을 무작위로 골라 카드의 링크·태그·제목·부제·소개만 갈아 끼웁니다.
+     (정적 HTML의 Quiet Jazz Night · Stay in This Café 는 SEO·링크 미리보기·JS 꺼짐용으로 그대로 유지) */
+  (function () {
+    var POOL = [
+      {"id":"eEDH5JZ_G3I","tag":"PIANO SOLO · 207분","title":"Piano Solo · Until Dawn","sub":"→ 207분 · 연속 재생","desc":"밤이 조용해지는 시간, 피아노가 들려주는 따뜻한 이야기. 새벽까지 이어지는 선율."},
+      {"id":"qLseB4XSQhw","tag":"VINTAGE NOIR JAZZ · 147분","title":"When the Night Grows Quiet","sub":"→ 147분 · 연속 재생","desc":"따뜻한 피아노와 멜로우 색소폰, 브러시 드럼이 흐르는 느린 빈티지 누아르 재즈."},
+      {"id":"eY73BJ91M-A","tag":"VINTAGE NOIR JAZZ · 143분","title":"Goodnight, Old Friend","sub":"→ 143분 · 연속 재생","desc":"허스키한 낮은 목소리와 바리톤 색소폰이 어우러진 깊은 밤의 느린 재즈."},
+      {"id":"GsxVh_Hitug","tag":"MIDNIGHT JAZZ · 130분","title":"After the Rain","sub":"→ 130분 · 연속 재생","desc":"비가 그친 자정, 바리톤 색소폰과 업라이트 베이스가 천천히 흐르는 재즈."},
+      {"id":"iTER6vqUfEo","tag":"VINTAGE NOIR JAZZ · 129분","title":"Rain On Elm Street","sub":"→ 129분 · 연속 재생","desc":"비 내리는 밤 골목, 깊은 베이스와 재즈 피아노가 새벽을 향해 흐르는 스무 곡."},
+      {"id":"1FQc0h_orV0","tag":"WORLD MUSIC · FADO · 126분","title":"World Music · Fado","sub":"→ 126분 · 연속 재생","desc":"리스본의 골목을 닮은 포르투갈 파두. 세계의 로컬 카페 음악을 담았습니다."},
+      {"id":"teJapvrxR8w","tag":"GLOOMY MOOD · 121분","title":"Gloomy Mood Play List","sub":"→ 121분 · 연속 재생","desc":"혼자 있고 싶은 날, 위로가 되는 음악. 재즈와 소울, 로파이를 아우른 선곡."},
+      {"id":"PXhR4Pzcmm0","tag":"VINTAGE JAZZ · 92분","title":"Vintage Live Jazz","sub":"→ 92분 · 연속 재생","desc":"공간과 감정이 함께 흐르는 재즈. 따뜻한 피아노와 밤을 적시는 보컬의 무대."},
+      {"id":"gF4y5fEAeTc","tag":"PIANO & CELLO · 89분","title":"Emotional Piano & Cello","sub":"→ 89분 · 연속 재생","desc":"감성적인 피아노와 첼로가 빚어내는 포근한 공기. 휴식과 공부에 어울리는 음악."},
+      {"id":"n2WxdBKbtgQ","tag":"PIANO & CELLO · 79분","title":"Late Night Piano & Cello","sub":"→ 79분 · 연속 재생","desc":"밤이 조용해지는 시간, 첼로와 피아노가 들려주는 따뜻한 이야기."},
+      {"id":"uvLYGiI9BTU","tag":"CELLO & PIANO · 79분","title":"Cello Solo with Piano","sub":"→ 79분 · 연속 재생","desc":"첼로의 깊은 선율에 피아노가 곁드는 밤. 잔잔하게 흐르는 연주곡을 모았습니다."},
+      {"id":"7arBiwB86Qg","tag":"PIANO SOLO · 76분","title":"Piano Solo · Amber Moon","sub":"→ 76분 · 연속 재생","desc":"호박빛 달 아래 흐르는 피아노 솔로. 천천히 번지는 선율이 밤을 감쌉니다."},
+      {"id":"y2zMS1GqGas","tag":"LO-FI JAZZ · 71분","title":"Whispers of Love","sub":"→ 71분 · 연속 재생","desc":"마음이 움직이는 순간을 위한 재즈. 따뜻한 피아노와 보컬이 속삭이듯 흐릅니다."},
+      {"id":"KP3v0nd2bv4","tag":"WARM JAZZ · 70분","title":"The Warm Quiet","sub":"→ 70분 · 연속 재생","desc":"서두르지 않는 밤의 온도. 로파이 재즈와 소울이 잔잔하게 머무는 시간."},
+      {"id":"-HAnxoiyhQI","tag":"SOUL & JAZZ · 69분","title":"After Hours Soul & Jazz","sub":"→ 69분 · 연속 재생","desc":"밤늦게까지 즐기는 소울과 재즈. 따뜻한 재즈 피아노와 보컬이 흐르는 애프터 아워."},
+      {"id":"hg1Gvyf0kPA","tag":"SMOOTH JAZZ · 68분","title":"Smooth Jazz","sub":"→ 68분 · 연속 재생","desc":"부드러운 재즈 피아노와 잔잔한 기타 선율. 카페에서 천천히 흐르는 스무드 재즈."},
+      {"id":"lQ95WvGYfwg","tag":"LO-FI JAZZ · 68분","title":"Inside The Silence","sub":"→ 68분 · 연속 재생","desc":"고요 속으로 번지는 여운. 잔잔한 재즈와 보컬이 밤의 소음을 덮어 줍니다."},
+      {"id":"UN1rrqyLf18","tag":"ACOUSTIC POP · 68분","title":"Soft Acoustic Pop","sub":"→ 68분 · 연속 재생","desc":"카페의 오후에 듣기 좋은 부드러운 어쿠스틱 팝과 인디 포크를 모았습니다."},
+      {"id":"zrk8xGuZFj8","tag":"WORLD MUSIC · CHANSON · 67분","title":"World Music · Chanson","sub":"→ 67분 · 연속 재생","desc":"파리의 밤을 닮은 프랑스 샹송. 세계의 로컬 카페 음악을 담았습니다."},
+      {"id":"7vsaEvLCtG8","tag":"EMOTIONAL JAZZ · 66분","title":"It Feels Like Love","sub":"→ 66분 · 연속 재생","desc":"사랑처럼 부드러운 순간. 따뜻한 피아노와 목소리가 오래 머무는 감성 재즈."},
+      {"id":"DNsvKWOv-C8","tag":"WORLD MUSIC · 지중해 · 66분","title":"Café Collection Vol.4","sub":"→ 66분 · 연속 재생","desc":"파두와 플라멩코, 발칸 포크까지. 지중해 유럽의 로컬 카페 음악을 모았습니다."},
+      {"id":"Bytb_P-G6fc","tag":"CROSSOVER · 66분","title":"Korean Music × World","sub":"→ 66분 · 연속 재생","desc":"한국의 정서가 세계의 리듬과 만나다. 뉴올리언스 재즈부터 탱고까지."},
+      {"id":"Cz341pWUEFc","tag":"PIANO & CELLO · 64분","title":"Music for a Rainy Day","sub":"→ 64분 · 연속 재생","desc":"비 오는 날에 듣기 좋은 감성 피아노와 첼로의 포근한 분위기."},
+      {"id":"bfJwbOeH67o","tag":"EMOTIONAL JAZZ · 64분","title":"With You","sub":"→ 64분 · 연속 재생","desc":"곁에 있어 주는 듯한 선율. 잔잔한 재즈와 보컬이 밤을 감싸 안습니다."},
+      {"id":"-ftoA2UfClY","tag":"QUIET NIGHT · 55분","title":"Stay in the Quiet Night","sub":"→ 55분 · 연속 재생","desc":"조용한 밤에 머무는 멜로디. 하루의 끝을 부드럽게 감싸 주는 음악."},
+      {"id":"HZqbAjxlCOk","tag":"STRINGS · 52분","title":"Whisper of Strings","sub":"→ 52분 · 연속 재생","desc":"현악기가 속삭이듯 흐르는 시간. 별빛 아래 고요하게 번지는 선율."},
+      {"id":"Sc5UNBdW3UA","tag":"GUITAR & PIANO · 52분","title":"Guitar & Piano","sub":"→ 52분 · 연속 재생","desc":"기타와 피아노가 들려주는 따뜻한 이야기. 밤이 조용해지는 시간의 연주곡."},
+      {"id":"qP-a8X9z_Ow","tag":"PIANO SOLO · 50분","title":"Piano Solo · Stillness","sub":"→ 50분 · 연속 재생","desc":"첫 새벽과 고요한 창가를 닮은 피아노 솔로. 잔잔한 선율이 마음을 가라앉힙니다."},
+      {"id":"gtFir6Ym50k","tag":"WORLD MUSIC · 라틴 · 50분","title":"Café Collection Vol.2","sub":"→ 50분 · 연속 재생","desc":"보사노바와 탱고, 볼레로까지. 라틴의 로컬 카페 음악을 모은 플레이리스트."},
+      {"id":"uskzE8K4UX8","tag":"WORLD MUSIC · 북부 유럽 · 50분","title":"Café Collection Vol.3","sub":"→ 50분 · 연속 재생","desc":"샹송과 집시 재즈, 켈틱 포크. 북부와 중부 유럽의 로컬 카페 음악."},
+      {"id":"f1dsM43WSHQ","tag":"WORLD MUSIC · 아메리카 · 49분","title":"World Music · America","sub":"→ 49분 · 연속 재생","desc":"뉴올리언스 재즈와 블루스, 소울까지. 아메리카의 로컬 카페 음악."},
+      {"id":"j4ot0LRIacw","tag":"ACOUSTIC GUITAR · 46분","title":"Take a Break From Noise","sub":"→ 46분 · 연속 재생","desc":"소음에서 벗어나 잠시 쉬어 가는 시간. 감미로운 기타 연주곡 스무 곡."},
+      {"id":"HZRwxVtrbcw","tag":"PIANO & CELLO · 45분","title":"Piano & Cello","sub":"→ 45분 · 연속 재생","desc":"불 꺼진 저녁을 위한 피아노와 첼로. 깊은 울림이 천천히 번지는 연주곡."},
+      {"id":"6ysRTsEgxi0","tag":"LO-FI JAZZ · 44분","title":"Dreamy Lo-Fi Jazz","sub":"→ 44분 · 연속 재생","desc":"따뜻한 재즈 피아노와 밤을 적시는 보컬, 잔잔한 기타 선율의 로파이 재즈."},
+      {"id":"mCuKaCZXZkA","tag":"WORLD MUSIC · 아메리카 · 44분","title":"Café Collection Vol.1","sub":"→ 44분 · 연속 재생","desc":"카페에서 흐르는 아메리카의 선율. 뉴올리언스 재즈부터 웨스턴 스윙까지."},
+      {"id":"kYaGBSSackc","tag":"WORLD MUSIC · 지중해 · 40분","title":"World Music · Mediterranean","sub":"→ 40분 · 연속 재생","desc":"파두와 플라멩코, 그리스의 레베티코. 지중해 연안의 로컬 카페 음악을 모았습니다."},
+      {"id":"VxHKqrtnnmk","tag":"WORLD MUSIC · 라틴 · 40분","title":"World Music · Latin","sub":"→ 40분 · 연속 재생","desc":"보사노바와 탱고, 쿠바의 소르까지. 라틴과 카리브의 로컬 카페 음악."},
+      {"id":"KdmCVLREvOg","tag":"WORLD MUSIC · 동유럽 · 37분","title":"World Music · Eastern Europe","sub":"→ 37분 · 연속 재생","desc":"폴란드 민요부터 집시 음악까지. 동유럽의 로컬 카페 음악을 모았습니다."},
+      {"id":"s5eCd7bhBP4","tag":"WORLD MUSIC · 유럽 · 35분","title":"World Music · Europe","sub":"→ 35분 · 연속 재생","desc":"샹송과 이탈리아 민요, 켈틱 포크. 유럽의 로컬 카페 음악을 모았습니다."},
+      {"id":"QZQXQ76FyUU","tag":"WORLD MUSIC · 아시아 · 33분","title":"World Music · Asia","sub":"→ 33분 · 연속 재생","desc":"베트남 발라드부터 누산타라 포크까지. 아시아의 로컬 카페 음악."},
+      {"id":"WIQh7C--E3g","tag":"WORLD MUSIC · 아프리카 · 32분","title":"Café Collection Vol.5","sub":"→ 32분 · 연속 재생","desc":"모르나와 레게, 아프로비트까지. 섬과 아프리카의 로컬 카페 음악을 모았습니다."},
+      {"id":"h9qjf4RKlDo","tag":"WORLD MUSIC · 트로피컬 · 30분","title":"World Music · Tropical","sub":"→ 30분 · 연속 재생","desc":"아프리카와 카리브의 햇살을 담은 선율. 트로피컬 로컬 카페 음악."},
+      {"id":"b04jGPYk_y4","tag":"WORLD MUSIC · 아시아 · 7분","title":"Café Collection Vol.6","sub":"→ 7분 · 연속 재생","desc":"영업을 마무리하는 밤의 한 잔. 아시아 로컬 음악과 클로징 나이트."}
+    ];
+    var KEY = 'lemontree_slots23_prev_v1';
+    var cards = document.querySelectorAll('.series-list .series-item');
+    if (cards.length < 2 || POOL.length < 4) return;
+
+    // 첫 방문에는 정적 HTML의 두 곡을 '직전 쌍'으로 보고 제외 → 첫 화면부터 새 조합
+    var prev = ['6ysRTsEgxi0', 'hg1Gvyf0kPA'];
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (saved && saved.length) prev = saved;
+    } catch (e) {}
+
+    function rnd(n) {
+      try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); }
+    }
+    var cand = [];
+    for (var i = 0; i < POOL.length; i++) { if (prev.indexOf(POOL[i].id) === -1) cand.push(POOL[i]); }
+    var pick = [cand.splice(rnd(cand.length), 1)[0], cand.splice(rnd(cand.length), 1)[0]];
+
+    function fill(card, item) {
+      card.setAttribute('href', 'https://www.youtube.com/watch?v=' + item.id);
+      var tag = card.querySelector('.si-tag');
+      if (tag) tag.textContent = item.tag;
+      var h3 = card.querySelector('h3');
+      if (h3) {
+        var small = h3.querySelector('small');
+        h3.textContent = item.title;
+        if (small) { small.textContent = item.sub; h3.appendChild(small); }
+      }
+      var p = card.querySelector('p');
+      if (p) p.textContent = item.desc;
+    }
+    fill(cards[0], pick[0]);
+    fill(cards[1], pick[1]);
+    try { sessionStorage.setItem(KEY, JSON.stringify([pick[0].id, pick[1].id])); } catch (e) {}
+  })();
+  </script>
+
 </body>
 </html>
