@@ -523,9 +523,9 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
   padding: 0 14px; margin-bottom: 5px;
   font-size: 10.5px; line-height: 1.3; letter-spacing: .02em; white-space: nowrap;
 }
-.reco-k { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; letter-spacing: .1em; color: var(--lemon); }
-.reco-k i { font-style: normal; font-size: 10px; color: var(--lemon-2); }
-.reco-hint { color: var(--faint); font-weight: 600; }
+.reco-k { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: .04em; color: var(--lemon); }
+.reco-k i { font-style: normal; font-size: 12px; color: var(--lemon-2); }
+.reco-hint { font-size: 11px; color: var(--faint); font-weight: 600; }
 .reco-hint span { color: var(--orange); margin-left: 2px; }
 
 .reco-marquee {
@@ -590,6 +590,9 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
 @media (max-width: 640px) {
   .series-reco { padding: 7px 0; }
   .reco-head { padding: 0 12px; font-size: 10px; }
+  .reco-k { font-size: 12.5px; }
+  .reco-k i { font-size: 11px; }
+  .reco-hint { font-size: 10.5px; }
   .reco-marquee {
     --gap: 9px; --card-w: 132px; padding: 1px 0 1px 12px;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
