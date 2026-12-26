@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="lemontree-logo.jpg">
   <meta name="apple-mobile-web-app-title" content="레몬트리">
   <meta name="application-name" content="레몬트리">
-  <link rel="stylesheet" href="assets/lemontree.css?v=3">
+  <link rel="stylesheet" href="assets/lemontree.css?v=4">
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
@@ -566,46 +566,201 @@
   </script>
 
   <script>
-  /* 추천곡 무한 슬라이드(마퀴): 카드 복제 2벌 · 폭에 맞춘 이동 속도 · 터치 일시정지 */
+  /* 추천곡 가로 무한 슬라이드(마퀴): 네이티브 가로 스크롤 + rAF 자동 흐름 · 터치/마우스 드래그 스와이프 · 일시정지 */
   (function () {
     var track = document.getElementById('reco-track');
     var marquee = document.getElementById('reco-marquee');
     if (!track || !marquee) return;
 
-    // 1) 무한 루프용 복제 (2벌)
+    // 1) 무한 루프용 복제 (18곡 → 2벌, 총 36장)
     track.insertAdjacentHTML('beforeend', track.innerHTML);
     var cards = track.querySelectorAll('.m-card');
-
-    function setup() {
-      var half = track.scrollWidth / 2;
-      var mobile = window.matchMedia('(max-width: 640px)').matches;
-      var speed = mobile ? 30 : 46; // px/sec — 천천히 흐르는 속도
-      track.style.animationDuration = (half / speed) + 's';
-      marquee.classList.add('is-ready');
-    }
-    setup();
-    window.addEventListener('resize', function () { setup(); });
-
-    // 2) 터치 일시정지 (손가락을 대는 동안 + 뗀 뒤 1.6초 유지)
-    var resumeTimer = null;
-    function pause() {
-      clearTimeout(resumeTimer);
-      marquee.classList.add('is-paused');
-    }
-    function resumeSoon() {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () { marquee.classList.remove('is-paused'); }, 1600);
-    }
-    marquee.addEventListener('touchstart', pause, { passive: true });
-    marquee.addEventListener('touchmove', pause, { passive: true });
-    marquee.addEventListener('touchend', resumeSoon, { passive: true });
-    marquee.addEventListener('touchcancel', resumeSoon, { passive: true });
-
-    // 3) 접근성: 복제 카드는 스크린리더에서 한 번만 읽도록 숨김
     for (var i = cards.length / 2; i < cards.length; i++) {
       cards[i].setAttribute('aria-hidden', 'true');
       cards[i].setAttribute('tabindex', '-1');
     }
+    // 마우스로 끌 때 브라우저 기본 '링크 끌기' 동작을 막음
+    marquee.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var mobileQuery = window.matchMedia('(max-width: 699px)');
+    var PAUSE_MS = 1800;   // 손을 뗀 뒤 다시 흐르기까지
+    var SPEED_PC = 46;     // px/sec
+    var SPEED_MOBILE = 30; // px/sec (700px 미만)
+    var DRAG_THRESHOLD = 6; // 이 이상 끌면 카드 클릭으로 보지 않음
+
+    // half = 한 벌(18곡) 폭. 화면에는 [lo, hi) 띠에서만 머물고, 벗어나면 half 만큼 이동해 이어 붙임(양방향 무한).
+    var half = 0, lo = 0, hi = 0, wrapByHalf = false;
+
+    function measure() {
+      half = track.scrollWidth / 2;
+      var maxScroll = Math.max(0, marquee.scrollWidth - marquee.clientWidth);
+      wrapByHalf = half > 0 && maxScroll >= half;
+      if (wrapByHalf) {
+        lo = (maxScroll - half) / 2;
+        hi = lo + half;
+      } else {
+        lo = 0;
+        hi = maxScroll;
+      }
+    }
+
+    function wrapShift(a) {
+      if (!wrapByHalf) return a;
+      if (a >= hi) a -= half;
+      else if (a < lo) a += half;
+      return a;
+    }
+
+    // 2) 일시정지 / 재개 상태
+    var paused = false;
+    var hoverPaused = false;
+    var dragging = false;
+    var resumeTimer = null;
+
+    function pause() {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+      paused = true;
+    }
+    function resumeNow() {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+      if (!hoverPaused && !dragging) paused = false;
+    }
+    function resumeSoon() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        resumeTimer = null;
+        if (!hoverPaused && !dragging) paused = false;
+      }, PAUSE_MS);
+    }
+    function canAuto() {
+      return !paused && !hoverPaused && !dragging && !reduceMotion.matches;
+    }
+
+    // 3) 자동 흐름 + 무한 되감기 (requestAnimationFrame · 소수점 누적)
+    var acc = 0;
+    var lastTs = 0;
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      var dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      if (dt < 0) dt = 0;
+      if (dt > 0.05) dt = 0.05; // 탭 비활성 등 큰 간격 보정
+
+      if (half > 0) {
+        if (canAuto()) {
+          acc += (mobileQuery.matches ? SPEED_MOBILE : SPEED_PC) * dt;
+          acc = wrapShift(acc);
+          marquee.scrollLeft = acc;
+        } else {
+          // 터치 스와이프·휠·드래그 중: 실제 scrollLeft를 따라가고, 띠 밖으로 나가면 half 이동(보이는 화면은 동일)
+          var s = marquee.scrollLeft;
+          if (wrapByHalf && (s >= hi || s < lo)) {
+            marquee.scrollLeft = wrapShift(s);
+            s = marquee.scrollLeft;
+          }
+          acc = s;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function reset() {
+      measure();
+      if (half > 0) {
+        var maxScroll = Math.max(0, marquee.scrollWidth - marquee.clientWidth);
+        if (wrapByHalf) {
+          var k = Math.ceil((lo - marquee.scrollLeft) / half);
+          if (k !== 0) marquee.scrollLeft = marquee.scrollLeft + k * half;
+        } else if (marquee.scrollLeft > maxScroll) {
+          marquee.scrollLeft = maxScroll;
+        }
+        acc = marquee.scrollLeft;
+      }
+    }
+
+    measure();
+    // 첫 위치: 띠 안에서 한 벌 경계(카드 1번 시작)에 가깝게 — 양쪽으로 밀 여유가 넉넉한 지점
+    if (half > 0 && wrapByHalf) {
+      marquee.scrollLeft = lo + ((half - (lo % half)) % half);
+    }
+    reset();
+    window.addEventListener('resize', reset);
+    window.addEventListener('load', reset);
+    requestAnimationFrame(tick);
+
+    // 4) 일시정지 / 재개 (마우스 호버·포커스·휠)
+    marquee.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hoverPaused = true;
+      pause();
+    });
+    marquee.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hoverPaused = false;
+      if (!dragging) resumeNow();
+    });
+    marquee.addEventListener('focusin', function () { pause(); });
+    marquee.addEventListener('focusout', function () { if (!dragging) resumeSoon(); });
+    marquee.addEventListener('wheel', function () { pause(); resumeSoon(); }, { passive: true });
+
+    // 5) 터치: 손가락을 대는 동안 멈추고, 뗀 뒤 1.8초 후 재개 (스와이프는 브라우저 네이티브 스크롤)
+    marquee.addEventListener('touchstart', function () { pause(); }, { passive: true });
+    marquee.addEventListener('touchmove', function () { pause(); }, { passive: true });
+    marquee.addEventListener('touchend', function () { resumeSoon(); }, { passive: true });
+    marquee.addEventListener('touchcancel', function () { resumeSoon(); }, { passive: true });
+
+    // 6) 데스크톱 마우스 드래그 스크롤 (6px 넘게 끌면 카드 클릭 억제)
+    var pointerId = null, downX = 0, downY = 0, startScroll = 0, dragMoved = false;
+    var suppressClick = false;
+
+    marquee.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pointerId = e.pointerId;
+      downX = e.clientX;
+      downY = e.clientY;
+      startScroll = marquee.scrollLeft;
+      dragMoved = false;
+      pause();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pointerId) return;
+      if (!dragMoved) {
+        var dx = e.clientX - downX;
+        var dy = e.clientY - downY;
+        if (Math.abs(dx) > DRAG_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+          dragMoved = true;
+          dragging = true;
+          marquee.classList.add('is-dragging');
+          try { marquee.setPointerCapture(pointerId); } catch (err) {}
+        }
+      }
+      if (dragging) marquee.scrollLeft = startScroll - (e.clientX - downX);
+    });
+    function endPointer(e) {
+      if (e.pointerId !== pointerId) return;
+      var wasDrag = dragging;
+      pointerId = null;
+      dragging = false;
+      marquee.classList.remove('is-dragging');
+      if (wasDrag) {
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 120);
+      }
+      resumeSoon();
+    }
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
+    marquee.addEventListener('click', function (e) {
+      if (suppressClick) {
+        suppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   })();
   </script>
 </body>

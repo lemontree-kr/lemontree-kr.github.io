@@ -459,17 +459,20 @@ section[id] { scroll-margin-top: 96px; }
 .reco-marquee {
   --gap: 22px;
   --card-w: 300px;
-  position: relative; overflow: hidden; width: 100%; padding: 6px 44px 14px;
+  position: relative; width: 100%; padding: 6px 44px 14px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none; -ms-overflow-style: none;
+  cursor: grab;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%);
 }
-.reco-track { display: flex; width: max-content; will-change: transform; }
-.reco-marquee.is-ready .reco-track { animation: lmq-marquee 180s linear infinite; }
-.reco-marquee:hover .reco-track,
-.reco-marquee.is-paused .reco-track,
-.reco-marquee:focus-within .reco-track { animation-play-state: paused; }
-@keyframes lmq-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-@media (prefers-reduced-motion: reduce) { .reco-marquee.is-ready .reco-track { animation: none !important; } }
+.reco-marquee::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.reco-track { display: flex; width: max-content; }
+.reco-marquee.is-dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.reco-marquee.is-dragging .m-card { cursor: grabbing; }
+.reco-marquee img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 
 .reco-marquee .m-card {
   flex: 0 0 auto; width: var(--card-w); margin-right: var(--gap);
