@@ -2,7 +2,18 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+  /* PC 버전 모드: 새로고침해도 유지되도록 첫 페인트 전에 저장값(lemontree_view_mode)을 적용 (모바일 폭에서만) */
+  (function () {
+    try {
+      if (localStorage.getItem('lemontree_view_mode') === 'pc' && window.innerWidth <= 960) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280, initial-scale=0.3');
+        document.documentElement.classList.add('pc-mode');
+      }
+    } catch (e) {}
+  })();
+  </script>
   <title>레몬트리 (Lemon Tree) — 하루의 끝에, 한 곡의 온도를</title>
   <meta name="description" content="레몬트리(Lemon Tree, @LemonTree_kr)는 감성 보컬·로파이 재즈·어쿠스틱 팝·카페 배경 음악을 모은 감성 음악 채널입니다. 따뜻한 재즈 피아노와 밤을 적시는 목소리로 하루의 끝에 온기를 더합니다.">
   <meta property="og:title" content="레몬트리 (Lemon Tree) — 하루의 끝에, 한 곡의 온도를">
@@ -12,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="lemontree-logo.jpg">
   <meta name="apple-mobile-web-app-title" content="레몬트리">
   <meta name="application-name" content="레몬트리">
-  <link rel="stylesheet" href="assets/lemontree.css?v=6">
+  <link rel="stylesheet" href="assets/lemontree.css?v=7">
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
@@ -38,6 +49,10 @@
       <div class="header-actions">
         <a class="link-quiet" href="privacy/#privacy">개인정보처리방침</a>
         <a class="btn-lemon" href="https://www.youtube.com/@LemonTree_kr" target="_blank" rel="noopener">유튜브 채널 ↗</a>
+        <button class="view-switch-top" id="viewSwitchTop" type="button" aria-label="모바일 버전 보기">
+          <svg class="vs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
+          <span>모바일 버전 보기</span>
+        </button>
       </div>
     </div>
   </header>
@@ -621,6 +636,13 @@
           </ul>
         </div>
       </div>
+      <div class="view-switch-row">
+        <button class="view-switch" id="viewSwitch" type="button" aria-label="PC 버전 보기">
+          <svg class="vs-ico vs-ico-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.6"/><path d="M8.5 20.5h7M12 17v3.5"/></svg>
+          <svg class="vs-ico vs-ico-mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
+          <span class="vs-label">PC 버전 보기</span>
+        </button>
+      </div>
       <div class="footer-bottom">
         <span>© 2026 Lemon Tree (레몬트리). All rights reserved.</span>
         <span>youtube.com/@LemonTree_kr</span>
@@ -840,6 +862,36 @@
         e.stopPropagation();
       }
     }, true);
+  })();
+  </script>
+
+  <script>
+  /* PC / Mobile view switch — swaps the viewport meta and remembers the choice in localStorage */
+  (function () {
+    var root = document.documentElement;
+    var viewSwitch = document.getElementById('viewSwitch');
+    var viewSwitchTop = document.getElementById('viewSwitchTop');
+    var viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (!viewSwitch || !viewportMeta) return;
+    var viewLabel = viewSwitch.querySelector('.vs-label');
+    var VIEW_MOBILE = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+    var VIEW_PC = 'width=1280, initial-scale=0.3';
+
+    function applyViewMode(pc) {
+      root.classList.toggle('pc-mode', pc);
+      viewportMeta.setAttribute('content', pc ? VIEW_PC : VIEW_MOBILE);
+      viewLabel.textContent = pc ? '모바일 버전으로 보기' : 'PC 버전 보기';
+      viewSwitch.setAttribute('aria-label', viewLabel.textContent);
+    }
+    applyViewMode(root.classList.contains('pc-mode'));
+
+    function toggleViewMode() {
+      var toPc = !root.classList.contains('pc-mode');
+      applyViewMode(toPc);
+      try { localStorage.setItem('lemontree_view_mode', toPc ? 'pc' : 'mobile'); } catch (err) {}
+    }
+    viewSwitch.addEventListener('click', toggleViewMode);
+    if (viewSwitchTop) viewSwitchTop.addEventListener('click', toggleViewMode);
   })();
   </script>
 </body>

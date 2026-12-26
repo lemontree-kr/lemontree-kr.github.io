@@ -144,6 +144,19 @@ section[id] { scroll-margin-top: 96px; }
 }
 .btn-lemon:hover { background: var(--lemon-2); transform: translateY(-1px); }
 .btn-lemon .ico-play { width: 9px; height: 11px; fill: currentColor; }
+/* PC 버전 모드(html.pc-mode)에서만 보이는 상단 '모바일 버전 보기' 복귀 버튼 — 에스프레소/웜골드 절제된 필 */
+.view-switch-top {
+  display: none; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 24px 0 20px; border: 1px solid rgba(244, 188, 83, .42); border-radius: 999px;
+  background: rgba(244, 188, 83, .08); color: var(--lemon-2);
+  font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.view-switch-top:hover { color: #fff; border-color: var(--lemon); background: rgba(244, 188, 83, .16); }
+.view-switch-top .vs-ico { width: 20px; height: 20px; flex: none; }
+html.pc-mode .view-switch-top { display: inline-flex; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 46px 0 36px; position: relative; }
@@ -387,6 +400,29 @@ section[id] { scroll-margin-top: 96px; }
 .footer-col a { font-size: 13.5px; color: var(--muted); transition: color .2s ease; }
 .footer-col a:hover { color: var(--cream); }
 .footer-bottom { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--faint); }
+
+/* ---------- PC / Mobile view switch ---------- */
+/* 푸터 PC 버전 보기 버튼: 모바일 폭(≤960px)과 PC 버전 모드(html.pc-mode)에서만 보인다 — 데스크톱 화면은 그대로 */
+.view-switch-row { display: none; justify-content: flex-end; margin-top: 30px; }
+.view-switch {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0 15px 0 13px; background: transparent;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .05em; line-height: 1;
+  color: var(--muted); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.view-switch:hover { color: var(--cream); border-color: rgba(244, 188, 83, .55); background: rgba(244, 188, 83, .06); }
+.view-switch .vs-ico { display: none; width: 14px; height: 14px; flex: none; }
+.view-switch .vs-ico-pc { display: block; }
+@media (max-width: 960px) { .view-switch-row { display: flex; } }
+html.pc-mode .view-switch-row { display: flex; }
+html.pc-mode .view-switch { font-size: 17px; font-weight: 700; min-height: 52px; gap: 10px; padding: 0 24px 0 20px; color: var(--lemon-2); border-color: rgba(244, 188, 83, .42); background: rgba(244, 188, 83, .08); }
+html.pc-mode .view-switch .vs-ico { width: 20px; height: 20px; }
+html.pc-mode .view-switch .vs-ico-pc { display: none; }
+html.pc-mode .view-switch .vs-ico-mo { display: block; }
+html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); background: rgba(244, 188, 83, .16); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
