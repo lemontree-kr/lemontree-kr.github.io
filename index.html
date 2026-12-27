@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="lemontree-logo.jpg">
   <meta name="apple-mobile-web-app-title" content="레몬트리">
   <meta name="application-name" content="레몬트리">
-  <link rel="stylesheet" href="assets/lemontree.css?v=9">
+  <link rel="stylesheet" href="assets/lemontree.css?v=10">
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
@@ -203,7 +203,7 @@
               <small>LEMON TREE ORIGINAL SERIES</small>
               <span class="sf-more">유튜브에서 듣기 <span>→</span></span>
             </div>
-            <span class="sf-disc" aria-hidden="true"><span class="sf-label"><img src="lemontree-logo.jpg" alt=""></span></span>
+            <span class="sf-disc" aria-hidden="true"><span class="sf-sheen"></span><span class="sf-label"><img src="lemontree-logo.jpg" alt=""></span></span>
           </a>
 
           <div class="series-list">
@@ -1040,39 +1040,96 @@
     if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
 
-    // 모바일 좌우 터치 스와이프 — 이동이 크면 뒤따라오는 클릭(유튜브 열기)을 막아 충돌 방지
+    // 모바일 좌우 터치 스와이프 — iOS Safari에서도 확실히 먹히도록:
+    //  · 카드 CSS에 touch-action: pan-y → 가로 제스처를 페이지 스크롤/뒤로가기가 가로채지 않음
+    //  · touchmove 를 passive:false 로 받아 가로로 확정된 순간 preventDefault() — iOS Safari는 이걸 하지 않으면
+    //    스크롤 제스처에 양보하며 touchcancel을 보내고 touchend가 오지 않아 스와이프가 무시된다
+    //  · 손가락을 따라 카드가 살짝 밀리고(드래그 피드백) 떼면 넘김/제자리
+    var SWIPE_MIN = 36;   // 손을 뗄 때 이만큼(px) 이상 가로로 움직이면 넘김
+    var AXIS_LOCK = 12;   // 이만큼 움직여 처음 방향이 정해지면 가로/세로 확정
+    var DRAG_MAX = 64;    // 끌 때 카드가 따라 움직이는 최대 거리(px)
     var suppressClick = false;
-    var tx = 0, ty = 0, tt = 0, swiping = false;
+    var tId = null, tx = 0, ty = 0, axis = '', lastDx = 0;
+
+    function dragClamp(dx) {
+      var r = cards[0].getBoundingClientRect();
+      var hi = Math.min(DRAG_MAX, Math.max(0, window.innerWidth - r.right - 6));
+      return Math.max(-DRAG_MAX, Math.min(hi, dx));
+    }
+    function paintDrag(dx) {
+      var off = dragClamp(dx) * 0.6;
+      var op = 1 - Math.min(0.3, Math.abs(dx) / 360);
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].style.transform = 'translateX(' + off.toFixed(1) + 'px)';
+        cards[c].style.opacity = op.toFixed(3);
+      }
+    }
+    function clearDrag(animate) {
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].classList.remove('is-swiping');
+        if (animate) void cards[c].offsetWidth; // transition 복원 후 제자리로 되돌림
+        cards[c].style.transform = '';
+        cards[c].style.opacity = '';
+      }
+    }
+    function onSwipeStart(e) {
+      if (e.touches.length !== 1) { tId = null; axis = ''; return; }
+      var t = e.touches[0];
+      tId = t.identifier; tx = t.clientX; ty = t.clientY; axis = ''; lastDx = 0;
+    }
+    function onSwipeMove(e) {
+      if (tId === null) return;
+      if (e.touches.length !== 1) { tId = null; axis = ''; clearDrag(true); return; }
+      var t = e.touches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (!axis) {
+        if (Math.abs(dx) > AXIS_LOCK && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          axis = 'x';
+          for (var c = 0; c < cards.length; c++) cards[c].classList.add('is-swiping');
+        } else if (Math.abs(dy) > AXIS_LOCK && Math.abs(dy) >= Math.abs(dx)) {
+          axis = 'y'; tId = null; return; // 세로 스크롤에 양보
+        }
+      }
+      if (axis === 'x') {
+        if (e.cancelable) { try { e.preventDefault(); } catch (err) {} }
+        lastDx = dx;
+        paintDrag(dx);
+      }
+    }
+    function onSwipeEnd(e) {
+      if (tId === null) return;
+      var a = axis;
+      tId = null; axis = '';
+      if (a !== 'x') return;
+      var t = e && e.changedTouches && e.changedTouches[0];
+      var dx = t ? t.clientX - tx : lastDx;
+      var go = Math.abs(dx) >= SWIPE_MIN;
+      clearDrag(!go);
+      if (go) {
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 450);
+        step(dx < 0 ? 1 : -1);
+      }
+    }
+    function bindSwipeTarget(el) {
+      if (!el) return;
+      el.addEventListener('touchstart', onSwipeStart, { passive: true });
+      el.addEventListener('touchmove', onSwipeMove, { passive: false });
+      el.addEventListener('touchend', onSwipeEnd, { passive: true });
+      el.addEventListener('touchcancel', onSwipeEnd, { passive: true });
+    }
     cards.forEach(function (card) {
+      // 스와이프 뒤 따라오는 클릭(유튜브 열기)을 막아 충돌 방지
       card.addEventListener('click', function (e) {
         if (!suppressClick) return;
         suppressClick = false;
         e.preventDefault();
         e.stopPropagation();
       }, true);
-      card.addEventListener('touchstart', function (e) {
-        if (e.touches.length !== 1) return;
-        tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); swiping = false;
-      }, { passive: true });
-      card.addEventListener('touchmove', function (e) {
-        if (e.touches.length !== 1) return;
-        var dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
-        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) swiping = true;
-      }, { passive: true });
-      card.addEventListener('touchend', function (e) {
-        if (!swiping) return;
-        swiping = false;
-        var t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
-        var dx = t.clientX - tx, dy = t.clientY - ty;
-        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && Date.now() - tt < 900) {
-          suppressClick = true;
-          setTimeout(function () { suppressClick = false; }, 400);
-          step(dx < 0 ? 1 : -1);
-        }
-      }, { passive: true });
-      card.addEventListener('touchcancel', function () { swiping = false; }, { passive: true });
+      bindSwipeTarget(card);
     });
+    // 아래 '좌우로 밀어 보기' 안내 줄에서 밀어도 넘어가게
+    bindSwipeTarget(document.getElementById('seriesPairNav'));
 
     // 키보드: 두 칸이나 ‹/› 버튼에 포커스가 있을 때 좌우 화살표로도 이동
     document.addEventListener('keydown', function (e) {

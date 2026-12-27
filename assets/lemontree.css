@@ -283,11 +283,11 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
 /* LP 레코드판 느린 회전 (20초에 한 바퀴) — 첫 화면 .lp-disc + 시리즈 배너 .sf-disc
    · 정사각형 판(.lp-disc/.sf-disc) 자체를 돌리면 회전한 바깥 사각형이 화면 밖으로 넘쳐 가로 스크롤이 생기므로,
-     바깥 원판은 고정하고 안쪽 반사광(.lp-sheen)·라벨(.lp-label/.sf-label)만 20초에 한 바퀴 돌린다. */
+     바깥 원판은 고정하고 안쪽 반사광(.lp-sheen/.sf-sheen)·라벨(.lp-label/.sf-label)만 20초에 한 바퀴 돌린다. */
 @keyframes lp-spin { to { transform: rotate(360deg); } }
-.lp-disc { overflow: hidden; }
-.lp-sheen, .lp-label, .sf-label { animation: lp-spin 20s linear infinite; will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .eq i { animation: none; } .lp-sheen, .lp-label, .sf-label { animation: none; } }
+.lp-disc, .sf-disc { overflow: hidden; }
+.lp-sheen, .sf-sheen, .lp-label, .sf-label { animation: lp-spin 20s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; } .lp-sheen, .sf-sheen, .lp-label, .sf-label { animation: none; } }
 
 /* ---------- Series ---------- */
 .series-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(26, 19, 14, .72), rgba(20, 14, 10, .28)); }
@@ -308,11 +308,16 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .sf-foot small { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #7C5B2B; white-space: nowrap; }
 .sf-more { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .sf-more span { color: var(--orange-deep); }
-.sf-disc { position: absolute; right: -54px; top: 52px; width: 186px; height: 186px; border-radius: 50%; z-index: 1;
+.sf-disc { position: absolute; right: -54px; top: 52px; width: 186px; height: 186px; border-radius: 50%; z-index: 1; overflow: hidden;
   background:
     repeating-radial-gradient(circle at 50% 50%, rgba(255, 244, 225, .07) 0 1px, transparent 1px 4px),
     radial-gradient(circle at 40% 35%, #3A2C22 0%, #17110D 46%, #0B0806 100%);
   box-shadow: 0 20px 32px -12px rgba(30, 22, 16, .55), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+/* 아래 배너 레코드판에도 위쪽 .lp-disc와 같은 회전 반사광 — 흰 빛이 판을 돌며 번져 실제로 도는 느낌 */
+.sf-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background:
+    conic-gradient(from 205deg, transparent 0deg, rgba(255, 244, 226, .50) 26deg, rgba(255, 244, 226, .14) 58deg, transparent 92deg, transparent 200deg, rgba(255, 244, 226, .26) 248deg, transparent 300deg),
+    radial-gradient(circle at 30% 22%, rgba(255, 248, 236, .30) 0%, rgba(255, 248, 236, 0) 46%); }
 .sf-label { position: absolute; inset: 31%; border-radius: 50%; box-shadow: 0 0 0 2px #15100C, 0 0 0 3px rgba(244, 188, 83, .62); overflow: hidden; }
 .sf-label img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
@@ -320,7 +325,9 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .series-item { flex: 1; display: flex; align-items: center; gap: 16px; padding: 17px 22px; border-radius: 4px;
   background: linear-gradient(180deg, rgba(42, 31, 23, .85), rgba(28, 21, 15, .85));
   border: 1px solid var(--line);
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.series-item.is-swiping { transition: none; }
 .series-item:hover { transform: translateY(-2px); border-color: rgba(244, 188, 83, .42); background: linear-gradient(180deg, rgba(50, 37, 27, .92), rgba(32, 24, 17, .92)); }
 .si-body { min-width: 0; flex: 1; }
 .si-tag { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .13em; color: var(--orange); }
@@ -334,7 +341,7 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .si-arrow { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: var(--orange); transition: background .2s ease, transform .2s ease; }
 .series-item:hover .si-arrow { background: rgba(244, 188, 83, .14); transform: translateX(2px); }
 /* 아래 2칸(slots 2·3) 수동 넘기기 — 자동 이동 없음 · PC ‹ › 버튼 / 모바일 좌우 스와이프 */
-.series-pair-nav { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; font-size: 11px; line-height: 1.3; letter-spacing: .02em; color: var(--faint); white-space: nowrap; }
+.series-pair-nav { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; font-size: 11px; line-height: 1.3; letter-spacing: .02em; color: var(--faint); white-space: nowrap; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .sp-cap b { font-weight: 800; color: var(--lemon); }
 .sp-cap-mo { display: none; }
 .sp-cap-pc { display: inline; }
@@ -354,7 +361,7 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 }
 @media (prefers-reduced-motion: reduce) {
   .series-item.sp-in-next, .series-item.sp-in-prev { animation: none; }
-  .lp-sheen, .lp-label, .sf-label { animation: none; }
+  .lp-sheen, .sf-sheen, .lp-label, .sf-label { animation: none; }
 }
 
 .series-note { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
