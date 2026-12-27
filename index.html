@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="lemontree-logo.jpg">
   <meta name="apple-mobile-web-app-title" content="레몬트리">
   <meta name="application-name" content="레몬트리">
-  <link rel="stylesheet" href="assets/lemontree.css?v=13">
+  <link rel="stylesheet" href="assets/lemontree.css?v=14">
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
@@ -546,7 +546,10 @@
               <div class="series-strip series-strip-a" id="seriesStripA" role="group" aria-label="긴 플레이리스트 2번 칸 — 좌우로 밀어 넘기기">
                 <a class="series-item" href="https://www.youtube.com/watch?v=6ysRTsEgxi0" target="_blank" rel="noopener" draggable="false">
                   <div class="si-body">
-                    <span class="si-tag">LO-FI JAZZ · 감성 보컬</span>
+                    <div class="si-head">
+                      <span class="si-tag">LO-FI JAZZ · 감성 보컬</span>
+                      <span class="si-count">1 / 22</span>
+                    </div>
                     <h3>Quiet Jazz Night <small>→ Two Cups, One Night</small></h3>
                     <p>따뜻한 재즈 피아노와 밤을 적시는 보컬, 잔잔한 기타 선율의 로파이 재즈 시리즈.</p>
                   </div>
@@ -558,7 +561,10 @@
               <div class="series-strip series-strip-b" id="seriesStripB" role="group" aria-label="긴 플레이리스트 3번 칸 — 좌우로 밀어 넘기기">
                 <a class="series-item" href="https://www.youtube.com/watch?v=hg1Gvyf0kPA" target="_blank" rel="noopener" draggable="false">
                   <div class="si-body">
-                    <span class="si-tag">CAFÉ SESSION · RELAX &amp; CHILL</span>
+                    <div class="si-head">
+                      <span class="si-tag">CAFÉ SESSION · RELAX &amp; CHILL</span>
+                      <span class="si-count">1 / 21</span>
+                    </div>
                     <h3>Stay in This Café <small>→ Slow Is Good</small></h3>
                     <p>커피 향과 빗소리 사이로 흐르는 잔잔한 멜로디. 하루의 속도를 늦춰 주는 카페 세션.</p>
                   </div>
@@ -1026,11 +1032,15 @@
     }
 
     // 2번 칸 22편(덱 0,2,4…42번째) · 3번 칸 21편(덱 1,3,5…41번째) → 43편 전부 한 번씩, 두 칸 사이 중복 0
+    // 각 카드 우상단 순번(1 / 22 …)은 이 칸 목록 길이(count)에서 자동 계산 — 카드에 미리 박아 두어
+    // 스와이프(네이티브 scroll-snap) 때 별도 계산 없이 카드와 함께 즉시 넘어간다
     function buildStrip(strip, offset, count) {
       var frag = document.createDocumentFragment();
       for (var k = 0; k < count; k++) {
         var card = template.cloneNode(true);
         fill(card, deck[(start + offset + k * 2) % N]);
+        var cnt = card.querySelector('.si-count');
+        if (cnt) cnt.textContent = (k + 1) + ' / ' + count;
         frag.appendChild(card);
       }
       strip.textContent = '';

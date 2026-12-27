@@ -336,12 +336,19 @@ html.pc-mode .view-switch-top { display: inline-flex; }
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .series-strip::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .series-strip .series-item { flex: 0 0 100%; width: 100%; min-width: 0;
+  --si-gap: 16px; --si-arrow: 34px;
   scroll-snap-align: start; scroll-snap-stop: always;
   -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* 가로 스크롤 컨테이너 안에서는 위로 들리는 효과가 잘리므로 색·테두리만 */
 .series-strip .series-item:hover { transform: none; }
 .si-body { min-width: 0; flex: 1; }
-.si-tag { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .13em; color: var(--orange); }
+/* 카드 우상단 순번(1 / 22) — 태그와 같은 줄 맞은편(카드 오른쪽 모서리, → 화살표 오른끝에 맞춤).
+   .si-head 를 화살표 열까지(음수 margin-right) 가로로 펼쳐 태그 자리를 그대로 지킨다 → 태그 줄바꿈·카드 높이 변화 0,
+   → 화살표(세로 중앙)와도 겹치지 않음. 숫자 값은 JS 가 각 칸 목록 길이로 계산해 채운다 */
+.si-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-right: calc(-1 * (var(--si-gap, 16px) + var(--si-arrow, 34px))); }
+.si-tag { display: block; min-width: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .13em; color: var(--orange); }
+.si-count { flex: 0 0 auto; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .72; color: var(--cream-2); }
 .series-strip-a .si-tag, .series-strip-a .si-arrow { color: var(--lemon); }
 .series-strip-b .si-tag, .series-strip-b .si-arrow { color: var(--leaf); }
 .series-item h3 { margin-top: 5px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--cream); }
@@ -527,6 +534,7 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
   .sf-disc { right: -66px; top: 30px; width: 168px; height: 168px; }
   .sf-foot { flex-wrap: wrap; gap: 8px 12px; }
   .series-item { padding: 16px 16px; gap: 12px; }
+  .series-strip .series-item { --si-gap: 12px; --si-arrow: 30px; }
   .series-item h3 { font-size: 17.5px; }
   .series-item p { font-size: 13px; }
   .si-arrow { width: 30px; height: 30px; font-size: 13px; }
