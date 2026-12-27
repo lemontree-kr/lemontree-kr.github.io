@@ -324,36 +324,48 @@ html.pc-mode .view-switch-top { display: inline-flex; }
   border: 1px solid var(--line);
   transition: transform .25s ease, border-color .25s ease, background .25s ease; }
 .series-item:hover { transform: translateY(-2px); border-color: rgba(244, 188, 83, .42); background: linear-gradient(180deg, rgba(50, 37, 27, .92), rgba(32, 24, 17, .92)); }
+/* 2·3번 칸: 카드 한 장이 가로 100% — 각 칸이 독립된 네이티브 가로 스크롤 스냅 컨테이너 (JS 터치 핸들러 없음)
+   바깥 .series-strip-wrap 이 flex:1 로 높이를 나눠 갖고(스크롤 컨테이너가 아니라 콘텐츠 높이를 지킴), 안쪽 .series-strip 이 가로 스크롤을 담당 */
+.series-strip-wrap { flex: 1; min-width: 0; display: flex; }
+.series-strip { flex: 1; min-width: 0; display: flex; align-items: stretch;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none; -ms-overflow-style: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.series-strip::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.series-strip .series-item { flex: 0 0 100%; width: 100%; min-width: 0;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* 가로 스크롤 컨테이너 안에서는 위로 들리는 효과가 잘리므로 색·테두리만 */
+.series-strip .series-item:hover { transform: none; }
 .si-body { min-width: 0; flex: 1; }
 .si-tag { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .13em; color: var(--orange); }
-.series-item:nth-child(2) .si-tag { color: var(--lemon); }
-.series-item:nth-child(2) .si-arrow { color: var(--lemon); }
-.series-item:nth-child(3) .si-tag { color: var(--leaf); }
-.series-item:nth-child(3) .si-arrow { color: var(--leaf); }
+.series-strip-a .si-tag, .series-strip-a .si-arrow { color: var(--lemon); }
+.series-strip-b .si-tag, .series-strip-b .si-arrow { color: var(--leaf); }
 .series-item h3 { margin-top: 5px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--cream); }
 .series-item h3 small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .series-item p { margin-top: 6px; font-size: 13.3px; line-height: 1.66; color: var(--body); word-break: keep-all; }
 .si-arrow { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: var(--orange); transition: background .2s ease, transform .2s ease; }
 .series-item:hover .si-arrow { background: rgba(244, 188, 83, .14); transform: translateX(2px); }
-/* 아래 2칸(slots 2·3) 수동 넘기기 — 자동 이동 없음 · PC ‹ › 버튼으로만 넘김 */
+/* 아래 2칸(slots 2·3) 안내 줄 — 모바일은 '각 칸을 좌우로 밀어 보기', PC 는 두 스트립을 넘기는 ‹ › 버튼 */
 .series-pair-nav { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; font-size: 11px; line-height: 1.3; letter-spacing: .02em; color: var(--faint); white-space: nowrap; }
 .sp-cap b { font-weight: 800; color: var(--lemon); }
+.sp-cap-mo { display: none; }
+.sp-cap-mo span { color: var(--orange); }
 .sp-cap-pc { display: inline; }
 .sp-btns { display: inline-flex; align-items: center; gap: 6px; }
 .sp-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(15, 11, 8, .45); color: var(--cream-2); font-family: var(--sans); font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s ease, border-color .2s ease, background .2s ease; }
 .sp-btn:hover, .sp-btn:focus-visible { color: #1B120B; background: var(--lemon); border-color: var(--lemon); outline: none; }
 .sp-btn:active { transform: scale(.96); }
-@keyframes sp-in-next { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes sp-in-prev { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
-.series-item.sp-in-next { animation: sp-in-next .3s ease; }
-.series-item.sp-in-prev { animation: sp-in-prev .3s ease; }
 @media (max-width: 640px) {
   .series-pair-nav { justify-content: flex-end; padding: 0; }
   .sp-btns { display: none; }
   .sp-cap-pc { display: none; }
+  .sp-cap-mo { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .series-item.sp-in-next, .series-item.sp-in-prev { animation: none; }
   .lp-sheen, .sf-sheen, .lp-label, .sf-label { animation: none; }
 }
 
@@ -530,6 +542,7 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
 /* 320px대 좁은 화면: 2×2 칩 한 줄 유지용 좌우 여백 축소 */
 @media (max-width: 360px) {
   .sn-chip { padding: 0 4px; gap: 4px; }
+  .series-pair-nav { font-size: 10.5px; }
 }
 
 /* ---------- Series Slot 1 · recommended tracks marquee (27곡) ---------- */
