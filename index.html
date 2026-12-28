@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="lemontree-logo.jpg">
   <meta name="apple-mobile-web-app-title" content="레몬트리">
   <meta name="application-name" content="레몬트리">
-  <link rel="stylesheet" href="assets/lemontree.css?v=14">
+  <link rel="stylesheet" href="assets/lemontree.css?v=15">
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
@@ -541,7 +541,9 @@
                 </div>
               </div>
             </div>
-            <!-- 2번 칸 · 3번 칸: 각각 독립된 네이티브 가로 스크롤 스냅 스트립 (카드 1장 = 100% 폭, JS 터치 핸들러 없음) -->
+            <!-- 2번 칸 · 3번 칸: 각각 독립된 네이티브 가로 스크롤 스냅 스트립 (카드 1장 = 100% 폭, JS 터치 핸들러 없음)
+                 PC 전용 ‹ › 는 카드 바깥 오버레이(.ss-nav)로 두어 카드 우상단 순번과 ‘‹ 1 / 22 ›’ 한 줄로 보이게 하고,
+                 각 칸 스트립에만 독립적으로 붙는다(모바일에서는 숨김) -->
             <div class="series-strip-wrap">
               <div class="series-strip series-strip-a" id="seriesStripA" role="group" aria-label="긴 플레이리스트 2번 칸 — 좌우로 밀어 넘기기">
                 <a class="series-item" href="https://www.youtube.com/watch?v=6ysRTsEgxi0" target="_blank" rel="noopener" draggable="false">
@@ -555,6 +557,11 @@
                   </div>
                   <span class="si-arrow" aria-hidden="true">→</span>
                 </a>
+              </div>
+              <div class="ss-nav" data-strip="seriesStripA" role="group" aria-label="긴 플레이리스트 2번 칸 넘기기">
+                <button class="ss-btn ss-prev" type="button" aria-label="이전 플레이리스트" disabled>‹</button>
+                <span class="ss-gap" aria-hidden="true"></span>
+                <button class="ss-btn ss-next" type="button" aria-label="다음 플레이리스트">›</button>
               </div>
             </div>
             <div class="series-strip-wrap">
@@ -571,13 +578,14 @@
                   <span class="si-arrow" aria-hidden="true">→</span>
                 </a>
               </div>
+              <div class="ss-nav" data-strip="seriesStripB" role="group" aria-label="긴 플레이리스트 3번 칸 넘기기">
+                <button class="ss-btn ss-prev" type="button" aria-label="이전 플레이리스트" disabled>‹</button>
+                <span class="ss-gap" aria-hidden="true"></span>
+                <button class="ss-btn ss-next" type="button" aria-label="다음 플레이리스트">›</button>
+              </div>
             </div>
             <div class="series-pair-nav" id="seriesPairNav">
-              <span class="sp-cap">긴 플레이리스트 <b>43편</b><span class="sp-cap-mo"> · 각 칸을 좌우로 밀어 보기 <span aria-hidden="true">↔</span></span><span class="sp-cap-pc"> · ‹ › 로 넘기기</span></span>
-              <span class="sp-btns">
-                <button class="sp-btn" id="spPrev" type="button" aria-label="이전 긴 플레이리스트">‹</button>
-                <button class="sp-btn" id="spNext" type="button" aria-label="다음 긴 플레이리스트">›</button>
-              </span>
+              <span class="sp-cap">긴 플레이리스트 <b>43편</b><span class="sp-cap-mo"> · 각 칸을 좌우로 밀어 보기 <span aria-hidden="true">↔</span></span><span class="sp-cap-pc"> · 밀거나 ‹ › 로 넘기기</span></span>
             </div>
           </div>
         </div>
@@ -932,7 +940,8 @@
   <script>
   /* 시리즈 2·3번 칸 네이티브 scroll-snap 스트립 — 43개 공개 컴필레이션 풀을 무작위로 섞어
      2번 칸 22편·3번 칸 21편으로 나눠(중복 0) 각각 가로 scroll-snap 컨테이너에 채웁니다.
-     스와이프는 브라우저 네이티브 가로 스크롤(터치 이벤트 핸들러 없음), PC ‹ › 버튼만 scrollBy 로 연결합니다.
+     스와이프는 브라우저 네이티브 가로 스크롤(터치 이벤트 핸들러 없음), PC 는 각 칸 우상단의 독립 ‹ › 버튼과
+     마우스 가로 드래그로 그 칸만 한 장씩 넘깁니다(두 칸을 함께 넘기는 공용 버튼 없음).
      새로고침 시에는 직전에 보이던 두 곡(sessionStorage)을 빼고 새 조합으로 시작합니다.
      (정적 HTML의 Quiet Jazz Night · Stay in This Café 는 SEO·링크 미리보기·JS 꺼짐용으로 유지) */
   (function () {
@@ -987,8 +996,6 @@
     if (!stripA || !stripB || POOL.length < 4) return;
     var template = stripA.querySelector('.series-item');
     if (!template) return;
-    var prevBtn = document.getElementById('spPrev');
-    var nextBtn = document.getElementById('spNext');
     var N = POOL.length;
 
     function rnd(n) {
@@ -1051,8 +1058,13 @@
     buildStrip(stripB, 1, Math.floor(N / 2));
 
     // 지금 보이는 카드(2번 칸·3번 칸)를 기억 → 새로고침 때 같은 곡이 첫 화면에 다시 나오지 않게
+    // (카드 폭은 레이아웃 실수치 — clientWidth 반올림 값으로 w×idx 를 계산하면 마지막 카드에서 밀린다)
+    function cardWidth(strip) {
+      var c = strip.children[0];
+      return c ? c.getBoundingClientRect().width : strip.clientWidth;
+    }
     function curIndex(strip) {
-      var w = strip.clientWidth || 1;
+      var w = cardWidth(strip) || 1;
       return Math.max(0, Math.min(strip.children.length - 1, Math.round(strip.scrollLeft / w)));
     }
     function curId(strip) {
@@ -1065,7 +1077,18 @@
       if (!a || !b) return;
       try { sessionStorage.setItem(KEY, JSON.stringify([a, b])); } catch (e) {}
     }
-    function onScroll() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 160); }
+    function onScroll(e) {
+      var strip = e.currentTarget;
+      var entry = entryOf(strip);
+      if (entry) {
+        if (entry.pending != null) {
+          var w = cardWidth(strip) || 1;
+          if (Math.abs(strip.scrollLeft - entry.pending * w) < 2) entry.pending = null;   // 움직임이 목표 카드에 닿으면 pending 해제
+        }
+        syncNav(entry);
+      }
+      clearTimeout(saveTimer); saveTimer = setTimeout(save, 160);
+    }
     stripA.addEventListener('scroll', onScroll, { passive: true });
     stripB.addEventListener('scroll', onScroll, { passive: true });
     save();
@@ -1074,30 +1097,166 @@
     window.addEventListener('load', function () {
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        if (nav && nav.type === 'reload') setTimeout(function () { stripA.scrollLeft = 0; stripB.scrollLeft = 0; }, 0);
+        if (nav && nav.type === 'reload') setTimeout(function () { stripA.scrollLeft = 0; stripB.scrollLeft = 0; entries.forEach(function (en) { en.pending = null; syncNav(en); }); }, 0);
       } catch (e) {}
     });
+    window.addEventListener('resize', function () { entries.forEach(syncNav); });
 
-    // PC 하단 ‹/› — 두 스트립을 한 장씩 네이티브 scrollBy. 끝에 닿으면 반대편 끝으로
-    function scrollStrip(strip, dir) {
-      var w = strip.clientWidth;
-      var last = strip.children.length - 1;
-      var idx = curIndex(strip);
-      if (dir > 0 && idx >= last) { strip.scrollTo({ left: 0, behavior: 'smooth' }); return; }
-      if (dir < 0 && idx <= 0) { strip.scrollTo({ left: strip.scrollWidth - w, behavior: 'smooth' }); return; }
-      strip.scrollBy({ left: dir * w, behavior: 'smooth' });
+    // ------------------------------------------------------------------
+    // 각 칸 독립 넘기기 — ① PC 전용 ‹ › 버튼(우상단 순번 옆, 그 칸만 한 장씩)
+    //                        ② PC 마우스 가로 드래그(쓸어서 넘기기)
+    // 터치(pointerType === 'touch')는 아무것도 가로채지 않고 브라우저 네이티브 scroll-snap 에 그대로 맡긴다
+    // ------------------------------------------------------------------
+    function entryOf(strip) {
+      return strip === stripA ? entries[0] : (strip === stripB ? entries[1] : null);
     }
-    function step(dir) { scrollStrip(stripA, dir); scrollStrip(stripB, dir); }
-    if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+    function lastIndex(strip) { return Math.max(0, strip.children.length - 1); }
+    function syncNav(entry) {
+      if (!entry || !entry.nav) return;
+      var idx = entry.pending != null ? entry.pending : curIndex(entry.strip);
+      if (entry.prev) entry.prev.disabled = idx <= 0;
+      if (entry.next) entry.next.disabled = idx >= lastIndex(entry.strip);
+      // ‹ · › 가 현재 순번('1 / 22' 또는 '21 / 22') 글자 너비만큼만 띄우고 바로 옆에 붙도록
+      var card = entry.strip.children[idx];
+      var cnt = card ? card.querySelector('.si-count') : null;
+      if (cnt) entry.nav.style.setProperty('--ss-cw', cnt.getBoundingClientRect().width + 'px');
+    }
+    function goToIndex(entry, idx) {
+      var strip = entry.strip;
+      idx = Math.max(0, Math.min(lastIndex(strip), idx));
+      entry.pending = idx;
+      strip.scrollTo({ left: idx * (cardWidth(strip) || 1), behavior: 'smooth' });
+      syncNav(entry);
+    }
 
-    // 키보드: 카드나 ‹/› 버튼에 포커스가 있을 때 좌우 화살표로도 이동
+    // PC 마우스 드래그(쓸어서 넘기기) — pointerType === 'mouse' 일 때만
+    function enableMouseDrag(entry) {
+      var strip = entry.strip;
+      var THRESHOLD = 6;   // 이 이상 가로로 끌어야 드래그로 본다 (그 미만은 일반 클릭 → 유튜브 새 탭)
+      var pointerId = null, downX = 0, downY = 0, startScroll = 0, dragging = false;
+      var suppressClick = false, suppressTimer = null, snapTimer = null;
+
+      strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        pointerId = e.pointerId;
+        downX = e.clientX; downY = e.clientY;
+        startScroll = strip.scrollLeft;
+        dragging = false;
+        entry.pending = null;
+      });
+
+      strip.addEventListener('pointermove', function (e) {
+        if (pointerId === null || e.pointerId !== pointerId) return;
+        var dx = e.clientX - downX;
+        var dy = e.clientY - downY;
+        if (!dragging) {
+          if (Math.abs(dx) < THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return;
+          dragging = true;
+          strip.classList.add('is-dragging');   // 드래그 중에는 스냅을 꺼 실시간 scrollLeft 를 그대로 따라가게
+          try { strip.setPointerCapture(pointerId); } catch (err) {}
+        }
+        if (e.cancelable) e.preventDefault();
+        strip.scrollLeft = startScroll - dx;
+      });
+
+      function restoreSnapAfterScroll(fallbackMs) {
+        clearTimeout(snapTimer);
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          strip.removeEventListener('scrollend', finish);
+          clearTimeout(snapTimer);
+          strip.classList.remove('is-dragging');
+        }
+        strip.addEventListener('scrollend', finish);
+        snapTimer = setTimeout(finish, fallbackMs);
+      }
+
+      function finishDragging(e) {
+        if (pointerId === null || e.pointerId !== pointerId) return;
+        pointerId = null;
+        if (!dragging) return;
+        dragging = false;
+
+        var w = cardWidth(strip) || 1;
+        var last = lastIndex(strip);
+        var startIdx = Math.max(0, Math.min(last, Math.round(startScroll / w)));
+        var delta = strip.scrollLeft - startScroll;   // 왼쪽으로 끌면 + (다음 카드 방향)
+        var minMove = Math.max(36, w * 0.15);
+        var steps = 0;
+        if (Math.abs(delta) >= minMove) steps = Math.round(delta / w) || (delta > 0 ? 1 : -1);
+        var target = Math.max(0, Math.min(last, startIdx + steps));
+        entry.pending = null;
+        strip.scrollTo({ left: target * w, behavior: 'smooth' });
+        // 스냅 복원은 부드러운 이동이 끝난 뒤에 (도중에 켜면 중간 지점으로 튀어 붙는다)
+        restoreSnapAfterScroll(target === startIdx ? 450 : 500 + Math.abs(target - startIdx) * 220);
+        syncNav(entry);
+
+        // 드래그 직후 딱 1회만 click 을 막아 유튜브 새 탭이 잘못 열리지 않게
+        suppressClick = true;
+        clearTimeout(suppressTimer);
+        suppressTimer = setTimeout(function () { suppressClick = false; }, 180);
+      }
+      strip.addEventListener('pointerup', finishDragging);
+      strip.addEventListener('pointercancel', finishDragging);
+      strip.addEventListener('lostpointercapture', finishDragging);
+
+      strip.addEventListener('click', function (e) {
+        if (suppressClick) {
+          suppressClick = false;
+          clearTimeout(suppressTimer);
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      // 손으로 다른 방식(휠 등)으로 넘기기 시작하면 버튼 연속 클릭의 pending 목표는 버린다
+      strip.addEventListener('wheel', function () { entry.pending = null; }, { passive: true });
+      strip.addEventListener('touchstart', function () { entry.pending = null; }, { passive: true });
+    }
+
+    var entries = [stripA, stripB].map(function (strip) {
+      var nav = document.querySelector('.ss-nav[data-strip="' + strip.id + '"]');
+      return {
+        strip: strip,
+        nav: nav,
+        prev: nav ? nav.querySelector('.ss-prev') : null,
+        next: nav ? nav.querySelector('.ss-next') : null,
+        pending: null
+      };
+    });
+    entries.forEach(function (entry) {
+      if (entry.prev) entry.prev.addEventListener('click', function () {
+        goToIndex(entry, (entry.pending != null ? entry.pending : curIndex(entry.strip)) - 1);
+      });
+      if (entry.next) entry.next.addEventListener('click', function () {
+        goToIndex(entry, (entry.pending != null ? entry.pending : curIndex(entry.strip)) + 1);
+      });
+      enableMouseDrag(entry);
+      syncNav(entry);
+    });
+    // 웹폰트(Pretendard)가 늦게 적용되면 순번 글자 너비가 달라지므로 다시 맞춘다
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { entries.forEach(syncNav); });
+    window.addEventListener('load', function () { entries.forEach(syncNav); });
+
+    // 키보드: 카드나 그 칸의 ‹/› 버튼에 포커스가 있을 때 좌우 화살표로도 그 칸만 한 장씩 이동
     document.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target;
       if (!t || !t.closest) return;
-      if (!t.closest('.series-strip') && t !== prevBtn && t !== nextBtn) return;
-      if (e.key === 'ArrowRight') { step(1); } else if (e.key === 'ArrowLeft') { step(-1); }
+      var strip = t.closest('.series-strip');
+      if (!strip) {
+        var navEl = t.closest('.ss-nav');
+        if (navEl) strip = document.getElementById(navEl.getAttribute('data-strip'));
+      }
+      var entry = entryOf(strip);
+      if (!entry) return;
+      var base = entry.pending != null ? entry.pending : curIndex(strip);
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToIndex(entry, base + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToIndex(entry, base - 1); }
     });
   })();
   </script>

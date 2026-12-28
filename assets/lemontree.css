@@ -326,19 +326,24 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .series-item:hover { transform: translateY(-2px); border-color: rgba(244, 188, 83, .42); background: linear-gradient(180deg, rgba(50, 37, 27, .92), rgba(32, 24, 17, .92)); }
 /* 2·3번 칸: 카드 한 장이 가로 100% — 각 칸이 독립된 네이티브 가로 스크롤 스냅 컨테이너 (JS 터치 핸들러 없음)
    바깥 .series-strip-wrap 이 flex:1 로 높이를 나눠 갖고(스크롤 컨테이너가 아니라 콘텐츠 높이를 지킴), 안쪽 .series-strip 이 가로 스크롤을 담당 */
-.series-strip-wrap { flex: 1; min-width: 0; display: flex; }
+.series-strip-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
 .series-strip { flex: 1; min-width: 0; display: flex; align-items: stretch;
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scrollbar-width: none; -ms-overflow-style: none;
+  cursor: grab;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* PC 마우스로 끌어 넘기는 동안: 스냅을 잠시 꺼 scrollLeft 를 그대로 따라가고(손을 떼면 스크립트가 한 장 단위로 스냅 복원) */
+.series-strip.is-dragging { scroll-snap-type: none; cursor: grabbing; }
 .series-strip::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .series-strip .series-item { flex: 0 0 100%; width: 100%; min-width: 0;
   --si-gap: 16px; --si-arrow: 34px;
+  cursor: grab;
   scroll-snap-align: start; scroll-snap-stop: always;
   -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.series-strip.is-dragging .series-item { cursor: grabbing; }
 /* 가로 스크롤 컨테이너 안에서는 위로 들리는 효과가 잘리므로 색·테두리만 */
 .series-strip .series-item:hover { transform: none; }
 .si-body { min-width: 0; flex: 1; }
@@ -356,19 +361,27 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .series-item p { margin-top: 6px; font-size: 13.3px; line-height: 1.66; color: var(--body); word-break: keep-all; }
 .si-arrow { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: var(--orange); transition: background .2s ease, transform .2s ease; }
 .series-item:hover .si-arrow { background: rgba(244, 188, 83, .14); transform: translateX(2px); }
-/* 아래 2칸(slots 2·3) 안내 줄 — 모바일은 '각 칸을 좌우로 밀어 보기', PC 는 두 스트립을 넘기는 ‹ › 버튼 */
+/* 각 칸 독립 ‹ › — 카드 우상단 순번(1 / 22) 양옆에 겹쳐 ‘‹ 1 / 22 ›’ 한 줄로 보이게.
+   카드 <a> 클릭과 충돌하지 않도록 스트립 바깥 형제 레이어(pointer-events: none)에 두고 버튼만 auto.
+   순번 오른끝은 칸 오른쪽에서 23px(테두리 1 + 여백 22), 세로 중심은 칸 위에서 24.5px — 버튼 높이 22px 의 중심을 맞춘다.
+   .ss-gap 40px 은 가장 긴 순번('20 / 21' = 39.95px) 자리. 모바일(≤640px · 터치 전용 기기)에서는 숨기고 순번만 남긴다 */
+.ss-nav { position: absolute; top: 13.5px; right: 0; z-index: 3; display: flex; align-items: center; gap: 3px; pointer-events: none; }
+.ss-btn { pointer-events: auto; width: 20px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--cream-2); font-family: var(--sans); font-size: 15px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: .72; -webkit-tap-highlight-color: transparent; transition: color .2s ease, background .2s ease, opacity .2s ease; }
+.ss-btn:hover:not(:disabled), .ss-btn:focus-visible:not(:disabled) { color: #1B120B; background: var(--lemon); opacity: 1; outline: none; }
+.ss-btn:active:not(:disabled) { transform: scale(.94); }
+.ss-btn:disabled { opacity: .22; cursor: default; }
+.ss-gap { flex: 0 0 var(--ss-cw, 40px); width: var(--ss-cw, 40px); height: 1px; }   /* JS 가 현재 칸 순번의 실제 너비로 맞춤(기본 40px = 가장 긴 '20 / 21' 자리) */
+@media (max-width: 640px) { .ss-nav { display: none; } }
+@media (hover: none) and (pointer: coarse) { .ss-nav { display: none; } }
+html.pc-mode .ss-nav { display: flex; }
+/* 아래 2칸(slots 2·3) 안내 줄 — 모바일은 '각 칸을 좌우로 밀어 보기', PC 는 '밀거나 ‹ › 로 넘기기' (칸별 화살표는 우상단 .ss-nav) */
 .series-pair-nav { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; font-size: 11px; line-height: 1.3; letter-spacing: .02em; color: var(--faint); white-space: nowrap; }
 .sp-cap b { font-weight: 800; color: var(--lemon); }
 .sp-cap-mo { display: none; }
 .sp-cap-mo span { color: var(--orange); }
 .sp-cap-pc { display: inline; }
-.sp-btns { display: inline-flex; align-items: center; gap: 6px; }
-.sp-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(15, 11, 8, .45); color: var(--cream-2); font-family: var(--sans); font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-.sp-btn:hover, .sp-btn:focus-visible { color: #1B120B; background: var(--lemon); border-color: var(--lemon); outline: none; }
-.sp-btn:active { transform: scale(.96); }
 @media (max-width: 640px) {
   .series-pair-nav { justify-content: flex-end; padding: 0; }
-  .sp-btns { display: none; }
   .sp-cap-pc { display: none; }
   .sp-cap-mo { display: inline; }
 }
