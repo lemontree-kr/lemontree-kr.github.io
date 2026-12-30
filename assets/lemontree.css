@@ -231,10 +231,10 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 
 /* ---------- Index bar ---------- */
 .index-bar { background: rgba(15, 11, 8, .74); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.index-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.index-cell { padding: 16px 22px 15px; border-left: 1px solid var(--line); }
+.index-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.index-cell { padding: 16px 16px 15px; border-left: 1px solid var(--line); }
 .index-cell:first-child { border-left: 0; padding-left: 0; }
-.index-cell .k { display: block; font-size: 10px; font-weight: 700; letter-spacing: .15em; color: var(--lemon); white-space: nowrap; }
+.index-cell .k { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: var(--lemon); white-space: nowrap; }
 .index-cell strong { display: block; margin-top: 6px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: var(--cream); }
 .index-cell > span:last-child { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
@@ -249,7 +249,7 @@ html.pc-mode .view-switch-top { display: inline-flex; }
 .section-link:hover { color: var(--lemon); border-color: var(--lemon); }
 
 /* ---------- Sound cards ---------- */
-.sound-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.sound-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .sound-card {
   --accent: var(--lemon);
   position: relative;
@@ -487,10 +487,16 @@ html.pc-mode .view-switch .vs-ico-mo { display: block; }
 html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); background: rgba(244, 188, 83, .16); }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1179px) {
+  /* 6칸 인덱스바는 컨테이너가 최대 폭(1180)에 닿을 때만 제 라벨이 다 들어간다: 그 아래는 2×3 */
+  .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .index-cell:nth-child(5) { border-left: 0; padding-left: 0; }
+  .index-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 @media (max-width: 1080px) {
   .nav { gap: 20px; }
   .hero-grid { gap: 34px; }
-  .sound-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .nav { display: none; }
@@ -498,10 +504,6 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .hero-visual { justify-content: center; }
   .lp-stage { max-width: 470px; }
-  .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .index-cell:nth-child(3) { border-left: 0; padding-left: 0; }
-  .index-cell:nth-child(5) { border-left: 0; padding-left: 0; }
-  .index-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
   .series-grid { grid-template-columns: minmax(0, 1fr); }
   .sf-disc { top: 34px; width: 200px; height: 200px; }
   .sf-title, .sf-desc { max-width: calc(100% - 140px); }
@@ -561,9 +563,11 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
   .cta-band h2 { font-size: 21px; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
-/* 320px대 좁은 화면: 2×2 칩 한 줄 유지용 좌우 여백 축소 */
+/* 320px대 좁은 화면: 2열 칩 한 줄 유지용 좌우 여백 축소 + 인덱스바 라벨 6칸 폭에 맞춤 */
 @media (max-width: 360px) {
   .sn-chip { padding: 0 4px; gap: 4px; }
+  .index-cell { padding: 12px 10px 11px; }
+  .index-cell .k { font-size: 8.5px; letter-spacing: .04em; }
   .series-pair-nav { font-size: 10.5px; }
 }
 
