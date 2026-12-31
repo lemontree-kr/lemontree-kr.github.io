@@ -592,7 +592,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=2"></script>
+  <script src="assets/i18n.js?v=3"></script>
 
   <script>
   /* 상단 지면 날짜를 한국 표준시(Asia/Seoul, UTC+9) 기준으로 갱신합니다. */
@@ -934,16 +934,18 @@
     function fill(card, item) {
       card.setAttribute('href', 'https://www.youtube.com/watch?v=' + item.id);
       card.setAttribute('data-id', item.id);
+      /* 현재 선택 언어의 카드 번역(태그·시간·연속 재생·설명) — 한국어는 POOL 원문 그대로 */
+      var loc = (window.LT_I18N && window.LT_I18N.pool) ? window.LT_I18N.pool(item.id) : null;
       var tag = card.querySelector('.si-tag');
-      if (tag) tag.textContent = item.tag;
+      if (tag) tag.textContent = loc ? loc.tag : item.tag;
       var h3 = card.querySelector('h3');
       if (h3) {
         var small = h3.querySelector('small');
         h3.textContent = item.title;
-        if (small) { small.textContent = item.sub; h3.appendChild(small); }
+        if (small) { small.textContent = loc ? loc.sub : item.sub; h3.appendChild(small); }
       }
       var p = card.querySelector('p');
-      if (p) p.textContent = item.desc;
+      if (p) p.textContent = loc ? loc.desc : item.desc;
     }
 
     // 2번 칸 18편(덱 0,2,4…34번째) · 3번 칸 18편(덱 1,3,5…35번째) → 36편 전부 한 번씩, 두 칸 사이 중복 0
@@ -964,6 +966,21 @@
     }
     buildStrip(stripA, 0, Math.ceil(N / 2));
     buildStrip(stripB, 1, Math.floor(N / 2));
+
+    // 언어를 바꾸면 이미 그려진 36편 카드의 태그·시간·연속 재생·설명을 현재 언어로 다시 채웁니다(덱·순서·순번은 그대로).
+    var poolById = {};
+    for (var bi = 0; bi < N; bi++) poolById[POOL[bi].id] = POOL[bi];
+    function refillPool() {
+      [stripA, stripB].forEach(function (strip) {
+        for (var ci = 0; ci < strip.children.length; ci++) {
+          var c = strip.children[ci];
+          var it = poolById[c.getAttribute('data-id')];
+          if (it) fill(c, it);
+        }
+      });
+      if (poolCountEl) poolCountEl.textContent = N + ((window.LT_I18N && window.LT_I18N.t) ? window.LT_I18N.t('pool.unit') : '편');
+    }
+    document.addEventListener('lt:lang', refillPool);
 
     // 지금 보이는 카드(2번 칸·3번 칸)를 기억 → 새로고침 때 같은 곡이 첫 화면에 다시 나오지 않게
     // (카드 폭은 레이아웃 실수치 — clientWidth 반올림 값으로 w×idx 를 계산하면 마지막 카드에서 밀린다)
