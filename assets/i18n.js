@@ -83,10 +83,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — 유튜브에서 듣기',
       'series.featuredDesc': '기타 한 대와 목소리로 좀 더 솔직해지는 시간. 늦은 밤의 마음을 담은 레몬트리의 어쿠스틱 팝 시리즈입니다.',
       'series.tagVocal': '감성 보컬',
-      'reco.title': '추천곡 27곡',
+      'reco.title': '추천곡 {n}곡',
       'reco.aria': '★ 추천곡 | Best Picks 재생목록 유튜브에서 열기',
       'reco.hint': '좌우로 밀어 보기 <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': '레몬트리 추천곡 27곡 가로 무한 슬라이드',
+      'reco.marqueeAria': '레몬트리 추천곡 {n}곡 가로 무한 슬라이드',
       'mq.badge': '★ 추천',
       'pool.label': '긴 플레이리스트',
       'pool.unit': '편',
@@ -183,10 +183,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — listen on YouTube',
       'series.featuredDesc': "A time to grow a little more honest with just one guitar and a voice. Lemon Tree's acoustic pop series that holds the heart of late nights.",
       'series.tagVocal': 'Emotional Vocals',
-      'reco.title': '27 Best Picks',
+      'reco.title': '{n} Best Picks',
       'reco.aria': '★ Best Picks | Open the Best Picks playlist on YouTube',
       'reco.hint': 'Swipe <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'Lemon Tree Best Picks — 27 tracks in an endless horizontal slide',
+      'reco.marqueeAria': 'Lemon Tree Best Picks — {n} tracks in an endless horizontal slide',
       'mq.badge': '★ Pick',
       'pool.label': 'Long-format',
       'pool.unit': ' playlists',
@@ -283,10 +283,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — YouTube で聴く',
       'series.featuredDesc': 'ギター一本と歌声で、もう少しだけ素直になれる時間。深夜の心を閉じ込めたレモンツリーのアコースティック・ポップ・シリーズです。',
       'series.tagVocal': '感性ボーカル',
-      'reco.title': 'おすすめ 27曲',
+      'reco.title': 'おすすめ {n}曲',
       'reco.aria': '★ おすすめ | Best Picks プレイリストを YouTube で開く',
       'reco.hint': '左右にスワイプ <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'レモンツリーおすすめ27曲の横スクロール無限スライド',
+      'reco.marqueeAria': 'レモンツリーおすすめ{n}曲の横スクロール無限スライド',
       'mq.badge': '★ おすすめ',
       'pool.label': 'ロング',
       'pool.unit': '本',
@@ -383,10 +383,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — 在 YouTube 聆聽',
       'series.featuredDesc': '用一把吉他與歌聲，讓心再坦率一些的時刻。收錄深夜心情的 Lemon Tree 原聲流行系列。',
       'series.tagVocal': '情感人聲',
-      'reco.title': '推薦曲 27 首',
+      'reco.title': '推薦曲 {n} 首',
       'reco.aria': '★ 推薦曲 | 在 YouTube 開啟 Best Picks 播放清單',
       'reco.hint': '左右滑動 <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'Lemon Tree 推薦曲 27 首，橫向無限輪播',
+      'reco.marqueeAria': 'Lemon Tree 推薦曲 {n} 首，橫向無限輪播',
       'mq.badge': '★ 推薦',
       'pool.label': '長篇',
       'pool.unit': '部',
@@ -483,10 +483,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — écouter sur YouTube',
       'series.featuredDesc': "Un moment pour être un peu plus sincère, avec une guitare et une voix. La série de pop acoustique de Lemon Tree qui porte le cœur des nuits tardives.",
       'series.tagVocal': 'Voix sensible',
-      'reco.title': 'Sélection · 27 titres',
+      'reco.title': 'Sélection · {n} titres',
       'reco.aria': '★ Sélection | Ouvrir la playlist Best Picks sur YouTube',
       'reco.hint': 'Glisser <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'Les 27 titres favoris de Lemon Tree en défilement horizontal infini',
+      'reco.marqueeAria': 'Les {n} titres favoris de Lemon Tree en défilement horizontal infini',
       'mq.badge': '★ Choix',
       'pool.label': 'Format long',
       'pool.unit': ' playlists',
@@ -583,10 +583,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — escuchar en YouTube',
       'series.featuredDesc': 'Un momento para ser un poco más sincero con una sola guitarra y una voz. La serie de pop acústico de Lemon Tree que guarda el corazón de la noche.',
       'series.tagVocal': 'Voz emotiva',
-      'reco.title': '27 recomendadas',
+      'reco.title': '{n} recomendadas',
       'reco.aria': '★ Recomendados | Abrir la playlist Best Picks en YouTube',
       'reco.hint': 'Desliza <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'Las 27 canciones recomendadas de Lemon Tree en desplazamiento horizontal infinito',
+      'reco.marqueeAria': 'Las {n} canciones recomendadas de Lemon Tree en desplazamiento horizontal infinito',
       'mq.badge': '★ Recom.',
       'pool.label': 'Formato largo',
       'pool.unit': ' listas',
@@ -683,10 +683,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — ouvir no YouTube',
       'series.featuredDesc': 'Um momento para ficar um pouco mais sincero com um violão e uma voz. A série de pop acústico da Lemon Tree que guarda o coração das noites tardias.',
       'series.tagVocal': 'Vocal emocionante',
-      'reco.title': '27 recomendadas',
+      'reco.title': '{n} recomendadas',
       'reco.aria': '★ Recomendadas | Abrir a playlist Best Picks no YouTube',
       'reco.hint': 'Deslize <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': 'As 27 faixas recomendadas da Lemon Tree em rolagem horizontal infinita',
+      'reco.marqueeAria': 'As {n} faixas recomendadas da Lemon Tree em rolagem horizontal infinita',
       'mq.badge': '★ Destaque',
       'pool.label': 'Formato longo',
       'pool.unit': ' playlists',
@@ -783,10 +783,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — dengarkan di YouTube',
       'series.featuredDesc': 'Waktu untuk lebih jujur dengan satu gitar dan satu suara. Seri acoustic pop Lemon Tree yang menyimpan isi hati malam yang larut.',
       'series.tagVocal': 'Vokal Emosional',
-      'reco.title': 'Pilihan Terbaik · 27 lagu',
+      'reco.title': 'Pilihan Terbaik · {n} lagu',
       'reco.aria': '★ Pilihan Terbaik | Buka playlist Best Picks di YouTube',
       'reco.hint': 'Geser <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': '27 lagu pilihan Lemon Tree dalam geseran horizontal tanpa henti',
+      'reco.marqueeAria': '{n} lagu pilihan Lemon Tree dalam geseran horizontal tanpa henti',
       'mq.badge': '★ Pilihan',
       'pool.label': 'Format panjang',
       'pool.unit': ' playlist',
@@ -883,10 +883,10 @@
       'series.featuredAria': 'Late Nights, Soft Truths — nghe trên YouTube',
       'series.featuredDesc': 'Khoảng thời gian thêm chân thành với một cây guitar và một giọng hát. Series acoustic pop của Lemon Tree chứa đựng trái tim của những đêm muộn.',
       'series.tagVocal': 'Giọng ca cảm xúc',
-      'reco.title': 'Tuyển chọn 27 bài',
+      'reco.title': 'Tuyển chọn {n} bài',
       'reco.aria': '★ Tuyển chọn | Mở playlist Best Picks trên YouTube',
       'reco.hint': 'Vuốt ngang <span aria-hidden="true">↔</span>',
-      'reco.marqueeAria': '27 ca khúc tuyển chọn của Lemon Tree trượt ngang vô tận',
+      'reco.marqueeAria': '{n} ca khúc tuyển chọn của Lemon Tree trượt ngang vô tận',
       'mq.badge': '★ Chọn',
       'pool.label': 'Playlist dài',
       'pool.unit': ' playlist',
@@ -941,6 +941,23 @@
     return '';
   }
 
+  /* 추천곡 마퀴의 곡 수({n})는 #reco-track의 고유 data-id 개수에서 자동 계산 (곡 추가/제외 시 9개 언어 숫자 자동 반영) */
+  var recoTotalCache = -1;
+  function recoTotal() {
+    if (recoTotalCache >= 0) return recoTotalCache;
+    var seen = {}, n = 0;
+    each('#reco-track .mq-card', function (el) {
+      var id = el.getAttribute('data-id') || '';
+      if (id && !seen[id]) { seen[id] = 1; n++; }
+    });
+    recoTotalCache = n;
+    return n;
+  }
+
+  function fmt(s) {
+    return (s && s.indexOf('{n}') !== -1) ? s.split('{n}').join(String(recoTotal())) : s;
+  }
+
   /* 저장값 → 없으면 navigator.language 자동 감지 (그 외는 ko) */
   function detect() {
     var saved = null;
@@ -969,12 +986,12 @@
     current = lang;
     root.lang = LANG_TAG[lang] || lang;
     root.setAttribute('data-lang', lang);
-    document.title = t('meta.title');
+    document.title = fmt(t('meta.title'));
 
-    each('[data-i18n]', function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
-    each('[data-i18n-html]', function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
-    each('[data-i18n-aria]', function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
-    each('[data-i18n-alt]', function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+    each('[data-i18n]', function (el) { el.textContent = fmt(t(el.getAttribute('data-i18n'))); });
+    each('[data-i18n-html]', function (el) { el.innerHTML = fmt(t(el.getAttribute('data-i18n-html'))); });
+    each('[data-i18n-aria]', function (el) { el.setAttribute('aria-label', fmt(t(el.getAttribute('data-i18n-aria')))); });
+    each('[data-i18n-alt]', function (el) { el.setAttribute('alt', fmt(t(el.getAttribute('data-i18n-alt')))); });
     /* #poolCount 같은 숫자 자동 항목: 지금 들어 있는 숫자를 그대로 두고 단위만 언어별로 */
     each('[data-i18n-count]', function (el) {
       var m = String(el.textContent).match(/\d[\d,]*/);
