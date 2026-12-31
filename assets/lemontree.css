@@ -768,3 +768,5 @@ html[data-lang="ja"] .index-cell > span:last-child, html[data-lang="zh"] .index-
 @media (max-width: 360px) {
   .sister-btn { padding: 0 10px; font-size: 12px; }
 }
+/* 긴 번역 제목도 외톨이 단어 없이 두 줄로 균형 잡히게 (한국어 원문은 변화 없음) */
+.hero h1 { text-wrap: balance; }
