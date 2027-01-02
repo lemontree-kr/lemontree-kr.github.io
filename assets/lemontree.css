@@ -100,7 +100,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3, h4, p { margin: 0; }
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 .word-keep { word-break: keep-all; }
-section[id] { scroll-margin-top: 96px; }
+section[id], .legal-article h3[id] { scroll-margin-top: 110px; }
 .logo-round { border-radius: 50%; object-fit: cover; display: block; }
 
 /* ---------- Top strip ---------- */
@@ -555,6 +555,7 @@ html.pc-mode .view-switch:hover { color: #fff; border-color: var(--lemon); backg
   .brand-name { font-size: 21px; }
   .brand-en { font-size: 8px; letter-spacing: .16em; }
   .header-actions .link-quiet { display: none; }
+  section[id], .legal-article h3[id] { scroll-margin-top: 92px; }
   .topstrip .issue em { display: none; }
   .topstrip .handle { display: none; }
   .topstrip-inner { justify-content: center; }
@@ -770,3 +771,10 @@ html[data-lang="ja"] .index-cell > span:last-child, html[data-lang="zh"] .index-
 }
 /* 긴 번역 제목도 외톨이 단어 없이 두 줄로 균형 잡히게 (한국어 원문은 변화 없음) */
 .hero h1 { text-wrap: balance; }
+/* PC 헤더(≥961px): 언어를 바꿔도 버튼 폭·위치가 흔들리지 않도록 폭을 고정한다 */
+@media (min-width: 961px) {
+  .header-actions > .link-quiet { display: inline-block; width: 100px; text-align: right; white-space: nowrap; }
+  .btn-lemon { width: 186px; padding: 0; }
+  .lang-switch .lang-btn { width: 84px; padding: 0; justify-content: center; }
+  .legal-lang .ll-btn { width: 40px; padding: 0; justify-content: center; }
+}

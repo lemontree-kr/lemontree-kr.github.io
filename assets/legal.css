@@ -32,6 +32,7 @@
 .legal-article ul { margin: 10px 0 0; padding-left: 18px; list-style: disc; display: grid; gap: 6px; }
 .legal-article li { font-size: 14.5px; line-height: 1.8; color: var(--body); word-break: keep-all; }
 .legal-article a { color: var(--cream); border-bottom: 1px solid rgba(246, 236, 217, .35); transition: color .2s ease, border-color .2s ease; }
+.legal-article a, .legal-callout a { overflow-wrap: anywhere; }
 .legal-article a:hover { color: var(--lemon); border-color: var(--lemon); }
 
 .legal-callout { margin-top: 18px; padding: 18px 20px; border-left: 3px solid var(--lemon); border-radius: 0 4px 4px 0; background: rgba(244, 188, 83, .08); }
