@@ -119,12 +119,13 @@
       'sister.pageBtn': '페이지 보기 <span aria-hidden="true">→</span>',
       'sister.ytBtn': '유튜브 <span aria-hidden="true">↗</span>',
       'footer.desc': '감성 보컬·발라드·재즈·로파이·연주곡·크로스오버·월드·조선 힙합·발라드와 오래 듣는 플레이리스트를 모은 감성 음악 채널입니다. 따뜻한 재즈 피아노와 밤을 적시는 목소리로 하루의 끝에 온기를 더합니다.',
-      'footer.note': 'Lemon Tree는 별도 이메일 주소를 운영하지 않습니다. 채널 문의는 유튜브 @LemonTree_kr로 받습니다.',
+      'footer.note': '문의 이메일: lemontree.music.kr@gmail.com · 채널 문의는 유튜브 @LemonTree_kr에서도 받습니다.',
       'footer.h.channel': 'CHANNEL',
       'footer.h.policy': 'POLICY & CONTACT',
       'footer.terms': '이용약관',
       'footer.yt': '유튜브 @LemonTree_kr ↗',
       'footer.contact': '유튜브 채널 문의 · @LemonTree_kr ↗',
+      'footer.emailPolicy': '이메일무단수집거부',
       'footer.copy': '© 2026 Lemon Tree (레몬트리). All rights reserved.'
     },
 
@@ -220,12 +221,13 @@
       'sister.pageBtn': 'Visit page <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'An emotional music channel gathering soulful vocals and ballads, jazz and lo-fi, instrumentals, crossover and world music, Joseon hip-hop and ballad, and long-playing playlists. Warm jazz piano and voices that settle over the night add warmth to the end of the day.',
-      'footer.note': 'Lemon Tree does not keep a separate email address. For channel inquiries, please reach us on YouTube at @LemonTree_kr.',
+      'footer.note': 'Inquiry email: lemontree.music.kr@gmail.com · Channel inquiries are also welcome on YouTube at @LemonTree_kr.',
       'footer.h.channel': 'CHANNEL',
       'footer.h.policy': 'POLICY & CONTACT',
       'footer.terms': 'Terms of Service',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Channel inquiries · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Email Collection Policy',
       'footer.copy': '© 2026 Lemon Tree. All rights reserved.'
     },
 
@@ -321,12 +323,13 @@
       'sister.pageBtn': 'ページを見る <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': '感性ボーカル・バラード、ジャズ・ローファイ、インストゥルメンタル、クロスオーバー・ワールド、朝鮮ヒップホップ・バラード、そして長く聴けるプレイリストを集めたエモーショナル・ミュージック・チャンネルです。温かなジャズピアノと夜を濡らす歌声で、一日の終わりにぬくもりを添えます。',
-      'footer.note': 'Lemon Tree では個別のメールアドレスを設けていません。チャンネルへのお問い合わせは YouTube の @LemonTree_kr まで。',
+      'footer.note': 'お問い合わせメール: lemontree.music.kr@gmail.com · チャンネルへのお問い合わせは YouTube の @LemonTree_kr でも受け付けています。',
       'footer.h.channel': 'CHANNEL',
       'footer.h.policy': 'POLICY & CONTACT',
       'footer.terms': '利用規約',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'チャンネルへのお問い合わせ · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'メールアドレス無断収集の拒否',
       'footer.copy': '© 2026 Lemon Tree. All rights reserved.'
     },
 
@@ -422,12 +425,13 @@
       'sister.pageBtn': '前往頁面 <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': '匯集情感人聲・抒情、爵士・Lo-Fi、演奏曲、跨界・世界音樂、朝鮮嘻哈・抒情與長聽播放清單的情感音樂頻道。以溫暖的爵士鋼琴與潤濕夜色的嗓音，為一天的最後時刻添上暖意。',
-      'footer.note': 'Lemon Tree 不設獨立電子郵件信箱。頻道洽詢請透過 YouTube @LemonTree_kr 與我們聯繫。',
+      'footer.note': '洽詢電子郵件：lemontree.music.kr@gmail.com · 頻道洽詢也可透過 YouTube @LemonTree_kr 與我們聯繫。',
       'footer.h.channel': 'CHANNEL',
       'footer.h.policy': 'POLICY & CONTACT',
       'footer.terms': '服務條款',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': '頻道洽詢 · @LemonTree_kr ↗',
+      'footer.emailPolicy': '禁止未經授權收集電子郵件',
       'footer.copy': '© 2026 Lemon Tree. 版權所有。'
     },
 
@@ -523,12 +527,13 @@
       'sister.pageBtn': 'Voir la page <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'Une chaîne de musique émotionnelle qui réunit voix sensibles et ballades, jazz et lo-fi, instrumentaux, crossover et musiques du monde, hip-hop et ballade Joseon, et longues playlists. Un piano jazz chaleureux et des voix qui se déposent sur la nuit ajoutent de la chaleur au bout de la journée.',
-      'footer.note': "Lemon Tree n'exploite pas d'adresse e-mail séparée. Pour toute question, contactez-nous sur YouTube à @LemonTree_kr.",
+      'footer.note': 'E-mail de contact : lemontree.music.kr@gmail.com · Vous pouvez aussi nous contacter sur YouTube à @LemonTree_kr.',
       'footer.h.channel': 'CHAÎNE',
       'footer.h.policy': 'POLITIQUE & CONTACT',
       'footer.terms': "Conditions d'utilisation",
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Contact chaîne · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Politique de collecte des e-mails',
       'footer.copy': '© 2026 Lemon Tree. Tous droits réservés.'
     },
 
@@ -624,12 +629,13 @@
       'sister.pageBtn': 'Ver página <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'Un canal de música emocional que reúne voces emotivas y baladas, jazz y lo-fi, instrumentales, crossover y música del mundo, hip-hop y balada de Joseon, y playlists largas. Piano de jazz cálido y voces que se posan sobre la noche añaden calidez al final del día.',
-      'footer.note': 'Lemon Tree no mantiene una dirección de correo electrónico aparte. Para consultas del canal, escríbenos en YouTube a @LemonTree_kr.',
+      'footer.note': 'Correo de contacto: lemontree.music.kr@gmail.com · También puedes escribirnos en YouTube a @LemonTree_kr.',
       'footer.h.channel': 'CANAL',
       'footer.h.policy': 'POLÍTICA Y CONTACTO',
       'footer.terms': 'Términos del servicio',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Consultas del canal · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Política de recopilación de correos electrónicos',
       'footer.copy': '© 2026 Lemon Tree. Todos los derechos reservados.'
     },
 
@@ -725,12 +731,13 @@
       'sister.pageBtn': 'Ver página <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'Um canal de música emocional que reúne vocais e baladas emocionantes, jazz e lo-fi, instrumentais, crossover e música do mundo, hip-hop e balada Joseon, e playlists longas. Piano de jazz caloroso e vozes que embalam a noite trazem aconchego ao fim do dia.',
-      'footer.note': 'A Lemon Tree não mantém um endereço de e-mail separado. Para contato sobre o canal, fale conosco no YouTube em @LemonTree_kr.',
+      'footer.note': 'E-mail de contato: lemontree.music.kr@gmail.com · Você também pode falar conosco no YouTube em @LemonTree_kr.',
       'footer.h.channel': 'CANAL',
       'footer.h.policy': 'POLÍTICA E CONTATO',
       'footer.terms': 'Termos de uso',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Contato do canal · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Política de coleta de e-mails',
       'footer.copy': '© 2026 Lemon Tree. Todos os direitos reservados.'
     },
 
@@ -826,12 +833,13 @@
       'sister.pageBtn': 'Lihat halaman <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'Kanal musik emosional yang menghimpun vokal dan balada penuh perasaan, jazz dan lo-fi, instrumental, crossover dan musik dunia, hip-hop dan balada Joseon, serta playlist panjang. Piano jazz hangat dan suara yang lembut menyapa malam menambah kehangatan di penghujung hari.',
-      'footer.note': 'Lemon Tree tidak menyediakan alamat email terpisah. Untuk pertanyaan seputar kanal, hubungi kami lewat YouTube @LemonTree_kr.',
+      'footer.note': 'Email kontak: lemontree.music.kr@gmail.com · Anda juga bisa menghubungi kami lewat YouTube @LemonTree_kr.',
       'footer.h.channel': 'KANAL',
       'footer.h.policy': 'KEBIJAKAN & KONTAK',
       'footer.terms': 'Syarat & Ketentuan',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Kontak kanal · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Kebijakan Pengumpulan Email',
       'footer.copy': '© 2026 Lemon Tree. Hak cipta dilindungi.'
     },
 
@@ -927,12 +935,13 @@
       'sister.pageBtn': 'Xem trang <span aria-hidden="true">→</span>',
       'sister.ytBtn': 'YouTube <span aria-hidden="true">↗</span>',
       'footer.desc': 'Kênh âm nhạc cảm xúc quy tụ giọng ca tình cảm và ballad, jazz và lo-fi, nhạc không lời, crossover và thế giới, hip-hop và ballad Joseon cùng những playlist nghe lâu. Tiếng piano jazz ấm áp và giọng hát làm dịu màn đêm thêm hơi ấm cho cuối ngày.',
-      'footer.note': 'Lemon Tree không dùng địa chỉ email riêng. Mọi liên hệ về kênh xin gửi qua YouTube @LemonTree_kr.',
+      'footer.note': 'Email liên hệ: lemontree.music.kr@gmail.com · Bạn cũng có thể liên hệ với kênh qua YouTube @LemonTree_kr.',
       'footer.h.channel': 'KÊNH',
       'footer.h.policy': 'CHÍNH SÁCH & LIÊN HỆ',
       'footer.terms': 'Điều khoản sử dụng',
       'footer.yt': 'YouTube @LemonTree_kr ↗',
       'footer.contact': 'Liên hệ kênh · @LemonTree_kr ↗',
+      'footer.emailPolicy': 'Chính sách thu thập email',
       'footer.copy': '© 2026 Lemon Tree. Bảo lưu mọi quyền.'
     }
   };
